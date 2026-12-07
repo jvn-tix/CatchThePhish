@@ -33,7 +33,7 @@ MonoBehaviour:
 
     Divisi HR Operations'
   displayedLinkText: intranet.nexora.co.id/townhall-q4
-  actualUrl: https://intranet.nexacorp.co.id/townhall-q4
+  actualUrl: '[https://intranet.nexora.co.id/townhall-q4](https://intranet.nexora.co.id/townhall-q4)'
   attachmentFileName: Agenda_Townhall_Q4.pdf
   attachmentIsMalicious: 0
   isPhishing: 0

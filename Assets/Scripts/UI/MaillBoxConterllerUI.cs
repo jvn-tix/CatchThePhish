@@ -21,7 +21,7 @@ public class MailBoxControllerUI : MonoBehaviour
     public TextMeshProUGUI subjectText;
     public TextMeshProUGUI timestampText;
     public TextMeshProUGUI bodyText;
-    public TextMeshProUGUI linkText;
+    public CopyableLink copyableLink;
     public TextMeshProUGUI attachmentText;
     public Button reportButton;
     public Button releaseButton;
@@ -102,7 +102,7 @@ public class MailBoxControllerUI : MonoBehaviour
         if (subjectText != null) subjectText.text = string.IsNullOrEmpty(msg.subject) ? "(No Subject)" : msg.subject;
         if (timestampText != null) timestampText.text = msg.timestampText;
         if (bodyText != null) bodyText.text = msg.bodyText;
-        if (linkText != null) linkText.text = string.IsNullOrEmpty(msg.displayedLinkText) ? "No Link" : msg.displayedLinkText;
+        if (copyableLink != null) copyableLink.SetLinkData(msg.displayedLinkText, msg.actualUrl);
         if (attachmentText != null) attachmentText.text = string.IsNullOrEmpty(msg.attachmentFileName) ? "No Attachment" : $"Attachment: {msg.attachmentFileName}";
 
         bool interactable = !msg.isProcessed;
@@ -121,7 +121,7 @@ public class MailBoxControllerUI : MonoBehaviour
         if (subjectText != null) subjectText.text = "";
         if (timestampText != null) timestampText.text = "";
         if (bodyText != null) bodyText.text = "Pilih email untuk diperiksa.";
-        if (linkText != null) linkText.text = "";
+        if (copyableLink != null) copyableLink.SetLinkData("", "");
         if (attachmentText != null) attachmentText.text = "";
         if (reportButton != null) reportButton.interactable = false;
         if (releaseButton != null) releaseButton.interactable = false;

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0627e0841af91364891635de48fc219a, type: 3}
   m_Name: NEXORA_HR
   m_EditorClassIdentifier: Assembly-CSharp::CompanyEntry
-  entityName: NEXORA HR
+  entityName: HR Operation Nexora
   category: 7
-  roleOrDescription: Human Resource Department - Nexora Corporation
-  officialEmailOrHandle: hr@nxora.example
-  officialDomain: nexora.example
+  roleOrDescription: Divisi HR Operations & administrasi internal karyawan NEXORA
+  officialEmailOrHandle: hr-ops@nexora.co.id
+  officialDomain: nexora.co.id
   officialLogo: {fileID: 0}
