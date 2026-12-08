@@ -4,8 +4,18 @@ using UnityEngine;
 
 public enum MessageChannel
 {
-    MailBox,
-    TextLine
+    MailBox
+}
+
+public enum EmailTag
+{
+    STMT,
+    ALERT,
+    TXN,
+    MAINT,
+    TIPS,
+    SALARY,
+    TMT
 }
 
 [CreateAssetMenu(fileName = "NewMessageData", menuName = "CatchThePhish/Message Data")]
@@ -13,6 +23,8 @@ public class MessageData : ScriptableObject
 {
     public string messageId;
     public MessageChannel channel = MessageChannel.MailBox;
+    public CompanyEntry company;
+    public EmailTag tag;
 
     [Range(1, 5)] public int minDay = 1;
     [Range(1, 5)] public int maxDay = 5;
@@ -21,14 +33,11 @@ public class MessageData : ScriptableObject
     public string senderDisplayName;
     public string senderAddressOrNumber;
     public string subject;
-    public string claimedCompanyOrDepartment;
 
-    [Header("Content, Link & Attachment")]
+    [Header("Content & Link")]
     [TextArea(4, 10)] public string bodyText;
     public string displayedLinkText;
-    public string actualUrl;
-    public string attachmentFileName;
-    public bool attachmentIsMalicious;
+
 
     [Header("Phishing & Story")]
     public bool isPhishing;
@@ -45,15 +54,12 @@ public class MessageInstance
     public string senderDisplayName;
     public string senderAddressOrNumber;
     public string subject;
-    public string claimedCompanyOrDepartment;
     public string bodyText;
     public string displayedLinkText;
-    public string actualUrl;
-    public string attachmentFileName;
-    public bool attachmentIsMalicious;
     public bool isPhishing;
     public List<RedFlagType> redFlags;
     public string timestampText;
+    public Sprite senderLogo;
 
     public bool isProcessed;
     public bool wasReported; // true = Report (Quarantine), false = Release
@@ -62,16 +68,16 @@ public class MessageInstance
     {
         instanceId = Guid.NewGuid().ToString();
         sourceData = data;
+        senderLogo = (data.company != null && data.company.officialLogo != null) ? data.company.officialLogo : null;
         channel = data.channel;
         senderDisplayName = data.senderDisplayName;
         senderAddressOrNumber = data.senderAddressOrNumber;
         subject = data.subject;
-        claimedCompanyOrDepartment = data.claimedCompanyOrDepartment;
-        bodyText = data.bodyText;
+        
+        string rawBody = data.bodyText ?? "";
+        bodyText = rawBody.Replace("{PlayerFullName}", "Nexora").Replace("{Date}", DateTime.Now.ToString("dd MMM yyyy"));
+
         displayedLinkText = data.displayedLinkText;
-        actualUrl = data.actualUrl;
-        attachmentFileName = data.attachmentFileName;
-        attachmentIsMalicious = data.attachmentIsMalicious;
         isPhishing = data.isPhishing;
         redFlags = data.redFlags != null ? new List<RedFlagType>(data.redFlags) : new List<RedFlagType>();
         timestampText = timeString;

@@ -7,21 +7,20 @@ public class CopyableLink : MonoBehaviour, IPointerClickHandler
     public TextMeshProUGUI linkText;
     public TextMeshProUGUI feedbackToast; // Opsional: teks "URL copied!"
 
-    private string actualUrl;
+    private string urlToCopy;
 
-    public void SetLinkData(string displayedText, string realUrl)
+    public void SetLinkData(string url)
     {
+        urlToCopy = url;
         if (linkText != null)
-            linkText.text = string.IsNullOrEmpty(displayedText) ? "No Link" : displayedText;
-
-        actualUrl = !string.IsNullOrWhiteSpace(realUrl) ? realUrl : displayedText;
+            linkText.text = string.IsNullOrEmpty(url) ? "" : url;
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (string.IsNullOrWhiteSpace(actualUrl) || actualUrl == "No Link") return;
+        if (string.IsNullOrWhiteSpace(urlToCopy) || urlToCopy == "") return;
 
-        GUIUtility.systemCopyBuffer = actualUrl.Trim();
+        GUIUtility.systemCopyBuffer = urlToCopy.Trim();
 
         if (feedbackToast != null)
         {

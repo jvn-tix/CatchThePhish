@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85bb96a4c53b7e04bbe0a7c080d50e0b, type: 3}
+  m_Name: 3
+  m_EditorClassIdentifier: Assembly-CSharp::MessageData
+  messageId: 
+  channel: 0
+  company: {fileID: 0}
+  tag: 0
+  minDay: 1
+  maxDay: 5
+  senderDisplayName: Best Central Bank
+  senderAddressOrNumber: no-reply@bestcentra1bank.example
+  subject: 'Notifikasi transaksi: kartu debit berakhiran 4821'
+  bodyText: "Yth. Jevon Eden Maska Lijaya,\n\nTelah terjadi transaksi pembelian menggunakan
+    kartu debit Best Central Bank Anda yang berakhiran 4821.\n\nMerchant: MegaCart\nJumlah:
+    Rp349.000\nTanggal dan waktu: 8 Desember 2026, 14.17 WIB\nSaldo tersedia setelah
+    transaksi: dapat dilihat di aplikasi\n\nAnda dapat memeriksa transaksi ini dan
+    transaksi lainnya di aplikasi Best Central Bank pada menu Riwayat Transaksi.\n\nJika
+    Anda tidak mengenali transaksi ini, segera hubungi hotline kami di 1500-888.
+    Kami tidak akan pernah meminta data kartu atau OTP Anda melalui email, SMS, maupun
+    telepon.\n\nLayanan Nasabah Best Central Bank\nBest Central Bank Hotline 1500-888
+    \u2022 Kami tidak akan pernah meminta kata sandi, PIN, atau OTP melalui email.
+    \xA9 2026 Best Central Bank\n\nTindakan harus dilakukan dalam 15 menit, atau
+    transaksi akan diproses."
+  displayedLinkText: https://online.bestcentralbank.example/update-kartu
+  isPhishing: 1
+  redFlags: 0600000005000000
+  isScriptedStoryMessage: 0

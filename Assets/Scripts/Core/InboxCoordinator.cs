@@ -9,7 +9,6 @@ public class InboxCoordinator : MonoBehaviour
 
     [Header("UI References")]
     public MailBoxControllerUI mailBoxUI;
-    public TextLineControllerUI textLineUI;
     public NotificationBannerUI notificationUI;
 
     [Header("Spawn Settings")]
@@ -43,7 +42,6 @@ public class InboxCoordinator : MonoBehaviour
     public void StartWorkday(int day)
     {
         if (mailBoxUI != null) mailBoxUI.ClearAll();
-        if (textLineUI != null) textLineUI.ClearAll();
 
         spawnCountdown = 3f;
         if (storylineDirector != null) storylineDirector.PrepareDay(day);
@@ -90,10 +88,6 @@ public class InboxCoordinator : MonoBehaviour
         {
             mailBoxUI.ReceiveMessage(msg);
         }
-        else if (msg.channel == MessageChannel.TextLine && textLineUI != null)
-        {
-            textLineUI.ReceiveMessage(msg);
-        }
 
         if (notificationUI != null)
         {
@@ -112,10 +106,6 @@ public class InboxCoordinator : MonoBehaviour
         if (msg.channel == MessageChannel.MailBox && mailBoxUI != null)
         {
             mailBoxUI.MoveProcessedMessage(msg, choseReport);
-        }
-        else if (msg.channel == MessageChannel.TextLine && textLineUI != null)
-        {
-            textLineUI.UpdateProcessedSms(msg, choseReport);
         }
     }
 }

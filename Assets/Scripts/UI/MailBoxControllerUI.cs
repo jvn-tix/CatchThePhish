@@ -9,7 +9,6 @@ public class MailBoxControllerUI : MonoBehaviour
 
     public InboxCoordinator coordinator;
     public WebsiteChecker websiteChecker;
-    public FileChecker fileChecker;
 
     [Header("List & Tabs")]
     public Transform listContainer;
@@ -17,12 +16,12 @@ public class MailBoxControllerUI : MonoBehaviour
     public TextMeshProUGUI reviewQueueCountText;
 
     [Header("Reading Pane")]
+    public Image senderLogoImage;
     public TextMeshProUGUI senderText;
     public TextMeshProUGUI subjectText;
     public TextMeshProUGUI timestampText;
     public TextMeshProUGUI bodyText;
     public CopyableLink copyableLink;
-    public TextMeshProUGUI attachmentText;
     public Button reportButton;
     public Button releaseButton;
     private readonly List<MessageInstance> reviewQueue = new List<MessageInstance>();
@@ -98,31 +97,34 @@ public class MailBoxControllerUI : MonoBehaviour
             return;
         }
 
+        if (senderLogoImage != null)
+        {
+            if (msg.senderLogo != null)
+            {
+                senderLogoImage.sprite = msg.senderLogo;
+                senderLogoImage.gameObject.SetActive(msg.senderLogo != null);
+            }
+        }
+
         if (senderText != null) senderText.text = $"{msg.senderDisplayName} <{msg.senderAddressOrNumber}>";
         if (subjectText != null) subjectText.text = string.IsNullOrEmpty(msg.subject) ? "(No Subject)" : msg.subject;
         if (timestampText != null) timestampText.text = msg.timestampText;
         if (bodyText != null) bodyText.text = msg.bodyText;
-        if (copyableLink != null) copyableLink.SetLinkData(msg.displayedLinkText, msg.actualUrl);
-        if (attachmentText != null) attachmentText.text = string.IsNullOrEmpty(msg.attachmentFileName) ? "No Attachment" : $"Attachment: {msg.attachmentFileName}";
-
+        if (copyableLink != null) copyableLink.SetLinkData(msg.displayedLinkText);
+        
         bool interactable = !msg.isProcessed;
         if (reportButton != null) reportButton.interactable = interactable;
         if (releaseButton != null) releaseButton.interactable = interactable;
-
-        if (fileChecker != null)
-        {
-            fileChecker.StageFile(msg.attachmentFileName, msg.attachmentIsMalicious);
-        }
     }
 
     private void ClearReader()
     {
         if (senderText != null) senderText.text = "";
+        if(senderLogoImage != null) senderLogoImage.gameObject.SetActive(false);
         if (subjectText != null) subjectText.text = "";
         if (timestampText != null) timestampText.text = "";
         if (bodyText != null) bodyText.text = "Pilih email untuk diperiksa.";
-        if (copyableLink != null) copyableLink.SetLinkData("", "");
-        if (attachmentText != null) attachmentText.text = "";
+        if (copyableLink != null) copyableLink.SetLinkData("");
         if (reportButton != null) reportButton.interactable = false;
         if (releaseButton != null) releaseButton.interactable = false;
     }

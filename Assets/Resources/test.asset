@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MessageData
   messageId: 
   channel: 0
+  company: {fileID: 11400000, guid: ba4827acaacec0d4f9df2dfffadbab73, type: 2}
+  tag: 0
   minDay: 1
   maxDay: 5
   senderDisplayName: HR Operation Nexora
@@ -33,9 +35,6 @@ MonoBehaviour:
 
     Divisi HR Operations'
   displayedLinkText: intranet.nexora.co.id/townhall-q4
-  actualUrl: '[https://intranet.nexora.co.id/townhall-q4](https://intranet.nexora.co.id/townhall-q4)'
-  attachmentFileName: Agenda_Townhall_Q4.pdf
-  attachmentIsMalicious: 0
   isPhishing: 0
   redFlags: 
   isScriptedStoryMessage: 0

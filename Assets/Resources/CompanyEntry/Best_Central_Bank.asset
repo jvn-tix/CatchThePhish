@@ -14,7 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CompanyEntry
   entityName: Best Central Bank
   category: 0
-  roleOrDescription: Commercial Bank
-  officialEmailOrHandle: support@bcb.example
+  roleOrDescription: Best Central Bank (BCB) adalah bank nasional yang melayani nasabah
+    ritel dan menjadi bank tempat gaji karyawan NEXORA dibayarkan.
+  officialEmailOrHandle: no-reply@bcb.example, support@bcb.example, no-reply@bcb.example
   officialDomain: bcb.example
-  officialLogo: {fileID: 0}
+  officialLogo: {fileID: 21300000, guid: 91655d0a16bea154ea9b53e467687ecf, type: 3}
+  employeeList: '-'
+  validEmailTemplates:
+  - {fileID: 11400000, guid: d24212d282a424947a30e25f0ac8bf24, type: 2}
+  fakeSenderList:
+  - no-reply@bestcentra1bank.example
+  fakeLinks:
+  - https://online.bestcentralbank.example/verifikasi
+  - https://online.bestcentralbank.example/statements
+  - https://online.bestcentralbank.example/update-kartu
+  fakeBodies:
+  - text: 'Akun Anda akan diblokir dalam 24 jam jika Anda tidak bertindak sekarang.
+
+
+
+'
+    redFlagType: 5
+    fitsTags: 060000000100000002000000
+  - text: Tindakan harus dilakukan dalam 15 menit, atau transaksi akan diproses.
+    redFlagType: 5
+    fitsTags: 0200000001000000
+  IncorrectLogos:
+  - {fileID: 0}
