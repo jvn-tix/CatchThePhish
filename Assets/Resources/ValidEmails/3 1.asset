@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85bb96a4c53b7e04bbe0a7c080d50e0b, type: 3}
-  m_Name: 3
+  m_Name: 3 1
   m_EditorClassIdentifier: Assembly-CSharp::MessageData
   messageId: 
   channel: 0
-  company: {fileID: 0}
-  tag: 0
+  company: {fileID: 11400000, guid: ba4827acaacec0d4f9df2dfffadbab73, type: 2}
+  tag: 2
   minDay: 1
   maxDay: 5
   senderDisplayName: Best Central Bank
-  senderAddressOrNumber: no-reply@bestcentra1bank.example
-  subject: 'Notifikasi transaksi: kartu debit berakhiran 4821'
-  bodyText: "Yth. Jevon Eden Maska Lijaya,\n\nTelah terjadi transaksi pembelian menggunakan
+  senderAddressOrNumber: no-reply@bestcentralbank.example
+  subject: 'Notifikasi transaksi: kartu debit berakhiran 4444'
+  bodyText: "Yth. Eden Maska Lijaya,\n\nTelah terjadi transaksi pembelian menggunakan
     kartu debit Best Central Bank Anda yang berakhiran 4821.\n\nMerchant: MegaCart\nJumlah:
     Rp349.000\nTanggal dan waktu: 8 Desember 2026, 14.17 WIB\nSaldo tersedia setelah
     transaksi: dapat dilihat di aplikasi\n\nAnda dapat memeriksa transaksi ini dan
@@ -30,9 +30,8 @@ MonoBehaviour:
     Kami tidak akan pernah meminta data kartu atau OTP Anda melalui email, SMS, maupun
     telepon.\n\nLayanan Nasabah Best Central Bank\nBest Central Bank Hotline 1500-888
     \u2022 Kami tidak akan pernah meminta kata sandi, PIN, atau OTP melalui email.
-    \xA9 2026 Best Central Bank\n\nTindakan harus dilakukan dalam 15 menit, atau
-    transaksi akan diproses."
-  displayedLinkText: https://online.bestcentralbank.example/update-kartu
-  isPhishing: 1
-  redFlags: 0600000005000000
+    \xA9 2026 Best Central Bank"
+  displayedLinkText: 
+  isPhishing: 0
+  redFlags: 
   isScriptedStoryMessage: 0

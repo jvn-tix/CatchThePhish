@@ -22,7 +22,11 @@ public class MessageListItemUI : MonoBehaviour
         if (selectButton != null)
         {
             selectButton.onClick.RemoveAllListeners();
-            selectButton.onClick.AddListener(() => onSelected?.Invoke());
+            selectButton.onClick.AddListener(() => {
+                Debug.Log("klik masuk" + msg.subject);
+                onSelected?.Invoke();
+                });
+            
         }
     }
 }

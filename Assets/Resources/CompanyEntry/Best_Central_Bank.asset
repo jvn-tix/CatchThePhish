@@ -22,6 +22,7 @@ MonoBehaviour:
   employeeList: '-'
   validEmailTemplates:
   - {fileID: 11400000, guid: d24212d282a424947a30e25f0ac8bf24, type: 2}
+  - {fileID: 11400000, guid: 684073d98a2fef0439cc716f2696e62f, type: 2}
   fakeSenderList:
   - no-reply@bestcentra1bank.example
   fakeLinks:
@@ -40,4 +41,8 @@ MonoBehaviour:
     redFlagType: 5
     fitsTags: 0200000001000000
   IncorrectLogos:
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 9176595d9b4301f47a4217439c7701b1, type: 3}
+  - {fileID: 21300000, guid: d63ad064a46c429499690c0fc40895ce, type: 3}
+  - {fileID: 21300000, guid: 14223a93f2a35d24896d794b21eb9cc7, type: 3}
+  - {fileID: 21300000, guid: 5011943989ba0a646ba47b9e11032ca2, type: 3}
+  - {fileID: 21300000, guid: da5863ba61c364544a968a119f526e9e, type: 3}

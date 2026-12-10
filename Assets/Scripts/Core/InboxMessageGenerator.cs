@@ -8,7 +8,7 @@ public class InboxMessageGenerator : MonoBehaviour
 
     [Header("Probabilitas Phishing per Hari (0.5 = 50/50)")]
     [Range(0f, 1f)]
-    public float[] phishingProbabilityByDay = { 0.5f, 0.5f, 0.5f, 0.5f, 0.5f };
+    public float[] phishingProbabilityByDay = { 1f, 1f, 1f, 1f, 1f };
 
     [Header("Data Pemain untuk Placeholder")]
     public string playerFullName = "Nexora";
@@ -74,6 +74,8 @@ public class InboxMessageGenerator : MonoBehaviour
         {
             ApplyPhishingMutations(instance, selectedCompany, baseTemplate.tag);
         }
+
+        Debug.Log($"[Gen] {selectedCompany.entityName} | Fake: {instance.isPhishing} | Flags: {string.Join(",", instance.redFlags)} | From: {instance.senderAddressOrNumber} | Link: {instance.displayedLinkText}");
 
         return instance;
     }

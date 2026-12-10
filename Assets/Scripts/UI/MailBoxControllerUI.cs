@@ -19,7 +19,6 @@ public class MailBoxControllerUI : MonoBehaviour
     public Image senderLogoImage;
     public TextMeshProUGUI senderText;
     public TextMeshProUGUI subjectText;
-    public TextMeshProUGUI timestampText;
     public TextMeshProUGUI bodyText;
     public CopyableLink copyableLink;
     public Button reportButton;
@@ -108,7 +107,6 @@ public class MailBoxControllerUI : MonoBehaviour
 
         if (senderText != null) senderText.text = $"{msg.senderDisplayName} <{msg.senderAddressOrNumber}>";
         if (subjectText != null) subjectText.text = string.IsNullOrEmpty(msg.subject) ? "(No Subject)" : msg.subject;
-        if (timestampText != null) timestampText.text = msg.timestampText;
         if (bodyText != null) bodyText.text = msg.bodyText;
         if (copyableLink != null) copyableLink.SetLinkData(msg.displayedLinkText);
         
@@ -122,7 +120,6 @@ public class MailBoxControllerUI : MonoBehaviour
         if (senderText != null) senderText.text = "";
         if(senderLogoImage != null) senderLogoImage.gameObject.SetActive(false);
         if (subjectText != null) subjectText.text = "";
-        if (timestampText != null) timestampText.text = "";
         if (bodyText != null) bodyText.text = "Pilih email untuk diperiksa.";
         if (copyableLink != null) copyableLink.SetLinkData("");
         if (reportButton != null) reportButton.interactable = false;
@@ -152,4 +149,5 @@ public class MailBoxControllerUI : MonoBehaviour
             row.Setup(item, () => SelectMessage(item));
         }
     }
+    public MessageInstance CurrentMessage => currentMessage;
 }

@@ -16,6 +16,13 @@ public class MagnifyingGlass : MonoBehaviour
     private Vector2 ruleScreenPos;
     private bool hasRuleSelected;
 
+    public void Awake()
+    {
+        if (toggleButton != null)
+        {
+            toggleButton.onClick.AddListener(ToggleMode);
+        }
+    }
     public void ToggleMode()
     {
         IsInvestigationMode = !IsInvestigationMode;
@@ -40,7 +47,7 @@ public class MagnifyingGlass : MonoBehaviour
         hasRuleSelected = true;
     }
 
-    public void PickEvidence(MessageInstance activeMessage, RectTransform evidenceElement)
+    public void PickEvidence(MessageInstance activeMessage, RedFlagType evidenceFlag, RectTransform evidenceElement)
     {
         if (!IsInvestigationMode || !hasRuleSelected || !selectedRedFlag.HasValue || activeMessage == null || evidenceElement == null)
             return;
@@ -48,13 +55,20 @@ public class MagnifyingGlass : MonoBehaviour
         Vector2 evidenceScreenPos = RectTransformUtility.WorldToScreenPoint(null, evidenceElement.position);
         DrawLine(ruleScreenPos, evidenceScreenPos);
 
-        bool discrepancyFound = activeMessage.isPhishing && activeMessage.redFlags.Contains(selectedRedFlag.Value);
+        bool isBodyElement = (evidenceFlag == RedFlagType.SenseOfUrgency ||
+                              evidenceFlag == RedFlagType.CredentialRequest ||
+                              evidenceFlag == RedFlagType.UnusualRequest);
+
+        bool isBodyRule = (selectedRedFlag.Value == RedFlagType.SenseOfUrgency ||
+                           selectedRedFlag.Value == RedFlagType.CredentialRequest ||
+                           selectedRedFlag.Value == RedFlagType.UnusualRequest);
+
+        bool flagMatchesElement = (selectedRedFlag.Value == evidenceFlag);
+        bool discrepancyFound = activeMessage.isPhishing && flagMatchesElement && activeMessage.redFlags.Contains(selectedRedFlag.Value);
 
         if (resultPanel != null) resultPanel.SetActive(true);
         if (resultStatusText != null)
-        {
-            resultStatusText.text = discrepancyFound ? "DISCREPANCY DETECTED" : "NO DISCREPANCY";
-        }
+            resultStatusText.text = discrepancyFound ? "DEPEDANCY DETECTED" : "NO DISCREPANCY";
     }
 
     private void DrawLine(Vector2 startScreen, Vector2 endScreen)
@@ -71,5 +85,10 @@ public class MagnifyingGlass : MonoBehaviour
         float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
         connectorLine.localRotation = Quaternion.Euler(0f, 0f, angle);
         connectorLine.sizeDelta = new Vector2(delta.magnitude, connectorLine.sizeDelta.y);
+
+        if (resultPanel != null && resultPanel.TryGetComponent(out RectTransform resultRect))
+        {
+            resultRect.anchoredPosition = (startLocal + endLocal) * 0.5f;
+        }
     }
 }

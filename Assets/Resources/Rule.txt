@@ -1,0 +1,77 @@
+========================================================================
+              NEXORA CORP. — PANDUAN TRIASE & KEAMANAN EMAIL
+                  STANDARD OPERATING PROCEDURE (SOP v2.6)
+========================================================================
+
+Selamat bertugas di Divisi Keamanan Siber NEXORA.
+Setiap pesan yang masuk ke Review Queue wajib diverifikasi sebelum
+diteruskan ke penerima internal (RELEASE) atau dikarantina (REPORT).
+
+------------------------------------------------------------------------
+1. LANGKAH VERIFIKASI WAJIB
+------------------------------------------------------------------------
+[1] BACA HEADER & ISI PESAN (MAILBOX)
+    Periksa logo pengirim, nama tampilan, alamat email pengirim, subjek,
+    isi pesan, serta tautan URL (jika tersedia).
+
+[2] VERIFIKASI IDENTITAS (COMPANY DIRECTORY)
+    Buka Company Directory untuk mencocokkan pengirim dengan data resmi:
+    - Logo Resmi      : Bentuk, warna, dan piksel harus identik 100%.
+    - Alamat Pengirim : Prefix dan domain harus sesuai daftar resmi.
+    - Nama Staf/Divisi: Pastikan nama yang tercantum terdaftar resmi.
+
+[3] PINDAI TAUTAN URL (WEBSITE CHECKER)
+    Jika email mencantumkan tautan URL:
+    - Klik tautan di dalam email untuk menyalinnya ke clipboard.
+    - Tempel (Paste) URL ke aplikasi Website Checker dan jalankan scan.
+    - Periksa domain tujuan, validitas sertifikat, dan status keamanan.
+
+[4] AMBIL KEPUTUSAN FINAL
+    - RELEASE : Seluruh elemen (Logo, Pengirim, URL, dan Isi) terbukti
+                sah dan bersih dari tanda bahaya.
+    - REPORT  : Ditemukan MINIMAL SATU (1) tanda bahaya (Red Flag).
+
+------------------------------------------------------------------------
+2. INDIKATOR BAHAYA (RED FLAGS)
+------------------------------------------------------------------------
+Segera pilih REPORT (Quarantine) jika menemukan salah satu ciri berikut:
+
+[A] FAKE SENDER (PENGIRIM PALSU)
+    - Domain menggunakan salah ketik halus / typosquatting (misalnya huruf
+      'l' diganti angka '1', penambahan '-secure', '-verify', atau ekstensi
+      domain yang berbeda dari Company Directory).
+    - Nama perusahaan tampak resmi, tetapi alamat email berasal dari
+      domain tidak sah.
+
+[B] INCORRECT BRANDING (LOGO PALSU)
+    - Logo pengirim di bagian atas email berbeda bentuk, proporsi, arah,
+      atau detail piksel dibandingkan Logo Resmi di Company Directory.
+
+[C] FAKE LINK (TAUTAN PHISHING)
+    - URL mengarah ke domain tiruan atau jalur halaman mencurigakan yang
+      tidak tercantum pada domain resmi perusahaan.
+    - Website Checker melaporkan situs berbahaya, tidak terverifikasi,
+      atau mencurigakan.
+
+[D] SENSE OF URGENCY (DESAKAN WAKTU)
+    - Pesan memaksa tindakan segera dalam tenggat waktu singkat (contoh:
+      "dalam 15 menit", "dalam 24 jam") disertai ancaman pemblokiran
+      akun, denda, atau pembatalan layanan.
+
+[E] CREDENTIAL REQUEST (PERMINTAAN DATA RAHASIA)
+    - Pesan meminta password, PIN, kode OTP, atau data akses sensitif
+      melalui balasan email maupun tautan formulir.
+    - Catatan: Instansi resmi tidak pernah meminta OTP, PIN, atau sandi.
+
+[F] UNUSUAL REQUEST (PERMINTAAN TIDAK WAJAR)
+    - Pesan meminta transfer dana, biaya administrasi ke rekening pribadi/
+      pihak ketiga tidak dikenal, atau instruksi di luar prosedur baku.
+
+------------------------------------------------------------------------
+3. ATURAN TAMBAHAN OPERASIONAL
+------------------------------------------------------------------------
+* Satu email phishing dapat menyembunyikan 1 hingga 2 Red Flag sekaligus
+  di balik subjek dan paragraf yang terlihat meyakinkan.
+* Email tanpa tautan (No Link) tetap berpotensi phishing melalui Fake
+  Sender, Incorrect Branding, atau rekayasa sosial pada isi pesan.
+========================================================================
