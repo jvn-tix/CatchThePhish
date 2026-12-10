@@ -6,10 +6,17 @@ public class MagnifyingGlass : MonoBehaviour
 {
     [Header("UI References")]
     public Button toggleButton;
-    public RectTransform connectorLine; // UI Image dengan pivot kiri (0, 0.5)
+    public RectTransform connectorLine; 
     public GameObject resultPanel;
     public TextMeshProUGUI resultStatusText;
 
+    [Header("Daily Usage Limit")]
+    public int dailyUsageLimit = 3;
+    public TextMeshProUGUI usesText;
+
+    private int remainingUses;
+    private MessageInstance lastInspectedMessage;
+    private RedFlagType? lastInspectedRule;
     public bool IsInvestigationMode { get; private set; }
 
     private RedFlagType? selectedRedFlag;
@@ -23,8 +30,28 @@ public class MagnifyingGlass : MonoBehaviour
             toggleButton.onClick.AddListener(ToggleMode);
         }
     }
+
+    private void Start()
+    {
+        ResetDailyUses();
+    }
+
+    public void ResetDailyUses()
+    {
+        remainingUses = dailyUsageLimit;
+        IsInvestigationMode = false;
+        ResetSelection();
+        UpdateUsesUI();
+    }
+
     public void ToggleMode()
     {
+        if (remainingUses <= 0 && !IsInvestigationMode)
+        {
+            Debug.Log("No remaining uses for the Magnifying Glass today.");
+            return;
+        }
+
         IsInvestigationMode = !IsInvestigationMode;
         ResetSelection();
     }
@@ -69,6 +96,26 @@ public class MagnifyingGlass : MonoBehaviour
         if (resultPanel != null) resultPanel.SetActive(true);
         if (resultStatusText != null)
             resultStatusText.text = discrepancyFound ? "DEPEDANCY DETECTED" : "NO DISCREPANCY";
+
+        // Cek apakah pemain mengecek kombinasi email & pasal yang sama persis dengan sebelumnya
+        bool isDuplicateCheck = (lastInspectedMessage == activeMessage && lastInspectedRule == selectedRedFlag.Value);
+
+        if (!isDuplicateCheck)
+        {
+            remainingUses = Mathf.Max(0, remainingUses - 1);
+            lastInspectedMessage = activeMessage;
+            lastInspectedRule = selectedRedFlag.Value;
+            UpdateUsesUI();
+        }
+    }
+
+    private void UpdateUsesUI()
+    {
+        if (usesText != null)
+            usesText.text = $"{remainingUses}/{dailyUsageLimit}";
+
+        if (toggleButton != null)
+            toggleButton.interactable = (remainingUses > 0 || IsInvestigationMode);
     }
 
     private void DrawLine(Vector2 startScreen, Vector2 endScreen)
