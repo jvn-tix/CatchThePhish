@@ -84,28 +84,57 @@ public class InboxMessageGenerator : MonoBehaviour
     {
         instance.isPhishing = true;
 
-        // Kumpulkan jenis mutasi yang tersedia pada company ini
-        List<int> availableMutations = new List<int>();
-        if (company.fakeSenderList != null && company.fakeSenderList.Count > 0) availableMutations.Add(0); // FakeSender
-        if (company.fakeLinks != null && company.fakeLinks.Count > 0) availableMutations.Add(1);           // FakeLink
-        if(company.IncorrectLogos != null && company.IncorrectLogos.Count > 0) availableMutations.Add(3); // IncorrectLogo
+        // 1. Kumpulkan aset yang BEBAS TAG (FakeSender, FakeLink, IncorrectLogos)
+        List<string> validFakeSenders = new List<string>();
+        if (company.fakeSenderList != null)
+        {
+            foreach (var s in company.fakeSenderList)
+                if (!string.IsNullOrWhiteSpace(s)) validFakeSenders.Add(s);
+        }
 
+        List<string> validFakeLinks = new List<string>();
+        if (company.fakeLinks != null)
+        {
+            foreach (var l in company.fakeLinks)
+                if (!string.IsNullOrWhiteSpace(l)) validFakeLinks.Add(l);
+        }
+
+        List<Sprite> validIncorrectLogos = new List<Sprite>();
+        if (company.IncorrectLogos != null)
+        {
+            foreach (var logo in company.IncorrectLogos)
+                if (logo != null) validIncorrectLogos.Add(logo);
+        }
+
+        // 2. Kumpulkan FakeBody yang BERDASARKAN TAG (SenseOfUrgency, CredentialRequest, UnusualRequest)
         List<FakeBodySnippet> matchingBodies = new List<FakeBodySnippet>();
         if (company.fakeBodies != null)
         {
             foreach (var snippet in company.fakeBodies)
             {
-                if (snippet != null && (snippet.fitsTags == null || snippet.fitsTags.Count == 0 || snippet.fitsTags.Contains(emailTag)))
+                if (snippet == null || string.IsNullOrWhiteSpace(snippet.text)) continue;
+
+                // Hanya filter tag untuk kategori isi pesan
+                bool isTagBasedFlag = (snippet.redFlagType == RedFlagType.SenseOfUrgency ||
+                                       snippet.redFlagType == RedFlagType.CredentialRequest ||
+                                       snippet.redFlagType == RedFlagType.UnusualRequest);
+
+                if (!isTagBasedFlag || (snippet.fitsTags != null && snippet.fitsTags.Contains(emailTag)))
                 {
                     matchingBodies.Add(snippet);
                 }
             }
         }
-        if (matchingBodies.Count > 0) availableMutations.Add(2); // FakeBody (Urgency / Credential / Unusual)
+
+        // 3. Daftarkan tipe mutasi yang tersedia
+        List<int> availableMutations = new List<int>();
+        if (validFakeSenders.Count > 0) availableMutations.Add(0);    // FakeSender (bebas tag)
+        if (validFakeLinks.Count > 0) availableMutations.Add(1);      // FakeLink (bebas tag)
+        if (matchingBodies.Count > 0) availableMutations.Add(2);      // FakeBody (sesuai tag)
+        if (validIncorrectLogos.Count > 0) availableMutations.Add(3); // IncorrectBranding (bebas tag)
 
         if (availableMutations.Count == 0) return;
 
-        // Acak jumlah mutasi (minimal 1, maksimal 2 agar tidak terlalu ramai)
         int mutationCount = Mathf.Min(availableMutations.Count, Random.Range(1, 3));
 
         for (int i = 0; i < mutationCount; i++)
@@ -116,13 +145,13 @@ public class InboxMessageGenerator : MonoBehaviour
 
             if (mutationType == 0)
             {
-                instance.senderAddressOrNumber = company.fakeSenderList[Random.Range(0, company.fakeSenderList.Count)];
+                instance.senderAddressOrNumber = validFakeSenders[Random.Range(0, validFakeSenders.Count)];
                 if (!instance.redFlags.Contains(RedFlagType.FakeSender))
                     instance.redFlags.Add(RedFlagType.FakeSender);
             }
             else if (mutationType == 1)
             {
-                instance.displayedLinkText = company.fakeLinks[Random.Range(0, company.fakeLinks.Count)];
+                instance.displayedLinkText = validFakeLinks[Random.Range(0, validFakeLinks.Count)];
                 if (!instance.redFlags.Contains(RedFlagType.FakeLink))
                     instance.redFlags.Add(RedFlagType.FakeLink);
             }
@@ -135,7 +164,7 @@ public class InboxMessageGenerator : MonoBehaviour
             }
             else if (mutationType == 3)
             {
-                instance.senderLogo = company.IncorrectLogos[Random.Range(0, company.IncorrectLogos.Count)];
+                instance.senderLogo = validIncorrectLogos[Random.Range(0, validIncorrectLogos.Count)];
                 if (!instance.redFlags.Contains(RedFlagType.IncorrectBranding))
                     instance.redFlags.Add(RedFlagType.IncorrectBranding);
             }
