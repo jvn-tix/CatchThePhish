@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Exit Button
+  m_Controller: {fileID: 9100000, guid: 579e956668a149440958206755db2a49, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 070d3f1cba852a24c8b3bceee73b9197, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9902e1d1cc9783844843d557023651c9, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 998e371548d73464281e107adfd9833e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 29aaab45d8e56aa4abe09ed098d703c3, type: 2}
