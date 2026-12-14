@@ -30,6 +30,10 @@ public class ValidationScorer : MonoBehaviour
         if (isCorrect) CorrectCount++;
         else IncorrectCount++;
 
+        string action = choseReport ? "Reported" : "Released";
+        string actual = message.isPhishing ? "Phising" : "Safe";
+        Debug.Log($"[Score] {(isCorrect ? "BENAR" : "SALAH")} | Aksi: {action} | Asli: {actual} | Total: {CorrectCount}/{ProcessedCount} (Akurasi: {AccuracyRatio * 100f:0}%)");
+
         return isCorrect;
     }
 }

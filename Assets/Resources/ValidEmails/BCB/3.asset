@@ -21,7 +21,7 @@ MonoBehaviour:
   senderDisplayName: Best Central Bank
   senderAddressOrNumber: no-reply@bestcentralbank.example
   subject: 'Notifikasi transaksi: kartu debit berakhiran 4821'
-  bodyText: "Yth. Jevon Eden Maska Lijaya,\n\nTelah terjadi transaksi pembelian menggunakan
+  bodyText: "Yth. {PlayerFullName},\n\nTelah terjadi transaksi pembelian menggunakan
     kartu debit Best Central Bank Anda yang berakhiran 4821.\n\nMerchant: MegaCart\nJumlah:
     Rp349.000\nTanggal dan waktu: 8 Desember 2026, 14.17 WIB\nSaldo tersedia setelah
     transaksi: dapat dilihat di aplikasi\n\nAnda dapat memeriksa transaksi ini dan

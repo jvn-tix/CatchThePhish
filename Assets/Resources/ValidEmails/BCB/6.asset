@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85bb96a4c53b7e04bbe0a7c080d50e0b, type: 3}
+  m_Name: 6
+  m_EditorClassIdentifier: Assembly-CSharp::MessageData
+  messageId: 
+  channel: 0
+  company: {fileID: 11400000, guid: ba4827acaacec0d4f9df2dfffadbab73, type: 2}
+  tag: 5
+  minDay: 1
+  maxDay: 5
+  senderDisplayName: Best Central Bank
+  senderAddressOrNumber: no-reply@bestcentralbank.example
+  subject: 'Dana masuk: rekening tabungan berakhiran 4821'
+  bodyText: "Yth. {PlayerFullName},\r\n\nSebuah transfer telah masuk ke rekening
+    tabungan Anda yang berakhiran 4821.\r\n\nPengirim: NEXORA Corporation Jumlah:
+    Rp8.500.000 Tanggal dan waktu: {Date}, 08.05 WIB Keterangan: Pembayaran gaji\r\n\nAnda
+    dapat melihat rinciannya di aplikasi Best Central Bank pada menu Riwayat Transaksi.\r\n\nLayanan
+    Nasabah Best Central Bank\r\n\nBest Central Bank \xB7 Hotline 1500-888 \xB7 Kami
+    tidak akan pernah meminta kata sandi, PIN, atau OTP melalui email. \xB7 \xA9
+    2026 Best Central Bank"
+  displayedLinkText: 
+  isPhishing: 0
+  redFlags: 
+  isScriptedStoryMessage: 0

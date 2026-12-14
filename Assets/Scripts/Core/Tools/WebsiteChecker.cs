@@ -60,6 +60,7 @@ public class WebsiteChecker : MonoBehaviour
         CompanyEntry matched = MatchCompany(raw, domain);
         if (matched == null)
         {
+            Debug.Log($"[WebsiteChecker] No match found for URL: {raw} | Domain: {domain}");
             if (claimedCompanyLabel != null) claimedCompanyLabel.text = "Tidak diketahui";
             if (officialDomainLabel != null) officialDomainLabel.text = "Tidak terdaftar";
             ApplyVerdict(false, "Unverified", "Unregistered Domain");
@@ -76,6 +77,8 @@ public class WebsiteChecker : MonoBehaviour
         bool isOfficial = string.Equals(domain, cleanOfficial, StringComparison.OrdinalIgnoreCase)
                           || domain.EndsWith("." + cleanOfficial, StringComparison.OrdinalIgnoreCase);
 
+        Debug.Log(($"[WebChecker] Match: {matched.entityName} | InputDomain: '{domain}' vs Official: '{cleanOfficial}' -> Safe: {isOfficial}"));
+
         if (isOfficial)
             ApplyVerdict(true, "Verified", "Verified Safe");
         else
@@ -84,13 +87,20 @@ public class WebsiteChecker : MonoBehaviour
 
     private string ExtractDomain(string url)
     {
+        if (string.IsNullOrWhiteSpace(url)) return string.Empty;
+
         string clean = url.Trim().ToLowerInvariant();
 
-        // Jika input berformat Markdown [teks](url), ambil URL di dalam tanda kurung
         Match mdMatch = Regex.Match(clean, @"\[.*?\]\((.*?)\)");
         if (mdMatch.Success)
         {
             clean = mdMatch.Groups[1].Value.Trim();
+        }
+
+        int atIndex = clean.LastIndexOf('@');
+        if (atIndex >= 0 && atIndex < clean.Length - 1)
+        {
+            clean = clean.Substring(atIndex + 1);
         }
 
         clean = Regex.Replace(clean, @"^https?://", "", RegexOptions.IgnoreCase);
@@ -105,7 +115,9 @@ public class WebsiteChecker : MonoBehaviour
         int portIndex = clean.IndexOf(':');
         if (portIndex >= 0) clean = clean.Substring(0, portIndex);
 
-        return clean.Trim();
+        clean = clean.Trim().TrimEnd('.', ',', ')', ']', '>', '"', '\'');
+
+        return clean;
     }
 
     private CompanyEntry MatchCompany(string rawUrl, string domain)

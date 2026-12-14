@@ -17,29 +17,98 @@ MonoBehaviour:
   roleOrDescription: Best Central Bank (BCB) adalah bank nasional yang melayani nasabah
     ritel dan menjadi bank tempat gaji karyawan NEXORA dibayarkan.
   officialEmailOrHandle: no-reply@bcb.example, support@bcb.example, no-reply@bcb.example
-  officialDomain: bcb.example
+  officialDomain: 'bestcentralbank.example '
   officialLogo: {fileID: 21300000, guid: 91655d0a16bea154ea9b53e467687ecf, type: 3}
   employeeList: '-'
   validEmailTemplates:
+  - {fileID: 11400000, guid: 89eaa37de6d7f884fab97b6c5c4efbaa, type: 2}
+  - {fileID: 11400000, guid: 82035eb51a8d4a647b994f6585a150fb, type: 2}
   - {fileID: 11400000, guid: d24212d282a424947a30e25f0ac8bf24, type: 2}
-  - {fileID: 11400000, guid: 684073d98a2fef0439cc716f2696e62f, type: 2}
+  - {fileID: 11400000, guid: 8b395a8db22351146b53990c3627121a, type: 2}
+  - {fileID: 11400000, guid: 5c74abe733840b444957744cf5946f91, type: 2}
+  - {fileID: 11400000, guid: 99e246bd84b681c4da9650ba9538dea9, type: 2}
   fakeSenderList:
   - no-reply@bestcentra1bank.example
+  - 'security@bestcentralbank-secure.example '
+  - statement@bestcentral-bank.example
+  - support@bestcentralbank.co.example
+  - security@bestcentralbank.example.verify-akun.example
+  - no-reply@bestcentralbamk.example
+  - cs@bestcentraibank.example
+  - bcb.layanan88@mailbox.example
+  - security@bcb-bank.example
+  - info@bestcentralbank.example
   fakeLinks:
   - https://online.bestcentralbank.example/verifikasi
   - https://online.bestcentralbank.example/statements
   - https://online.bestcentralbank.example/update-kartu
+  - https://www.bestcentralbank.example/security-tips
+  - https://online.bestcentralbank.example/login
+  - https://online.bestcentralbank.example/transactions
+  - https://www.bestcentralbank.example/service-status
   fakeBodies:
   - text: 'Akun Anda akan diblokir dalam 24 jam jika Anda tidak bertindak sekarang.
 
 
 
 '
-    redFlagType: 5
+    redFlagType: 3
     fitsTags: 060000000100000002000000
   - text: Tindakan harus dilakukan dalam 15 menit, atau transaksi akan diproses.
-    redFlagType: 5
+    redFlagType: 3
     fitsTags: 0200000001000000
+  - text: Layanan Anda akan dihentikan hari ini pukul 17.00 jika data tidak diperbarui.
+    redFlagType: 3
+    fitsTags: 000000000300000004000000
+  - text: Ini peringatan terakhir. Jika diabaikan, akun Anda akan ditutup permanen.
+    redFlagType: 3
+    fitsTags: 060000000100000002000000040000000300000005000000
+  - text: Dana Anda dalam bahaya. Bertindaklah sekarang sebelum terlambat!
+    redFlagType: 3
+    fitsTags: 020000000100000005000000
+  - text: Konfirmasi dalam 2 jam atau dana akan ditahan.
+    redFlagType: 3
+    fitsTags: 0200000005000000
+  - text: Balas email ini dengan kode OTP 6 digit yang dikirim ke ponsel Anda.
+    redFlagType: 6
+    fitsTags: 0200000001000000
+  - text: Untuk melanjutkan, konfirmasi nomor kartu, tanggal berlaku, dan kode CVV
+      Anda.
+    redFlagType: 6
+    fitsTags: 020000000000000003000000
+  - text: Kirim jawaban pertanyaan keamanan Anda (nama ibu kandung dan tanggal lahir)
+      lewat balasan email ini.
+    redFlagType: 6
+    fitsTags: 0100000004000000
+  - text: Konfirmasi kata sandi mobile banking Anda dengan membalas email ini.
+    redFlagType: 6
+    fitsTags: 0300000004000000
+  - text: Transfer biaya administrasi Rp150.000 ke rekening 8801-22-3345 a.n. CV
+      Maju Jaya Sentosa untuk memproses permintaan Anda.
+    redFlagType: 5
+    fitsTags: 000000000200000005000000
+  - text: Pindahkan seluruh saldo ke rekening penampung sementara 0123-456-789 a.n.
+      Rekening Pengamanan BCB.
+    redFlagType: 5
+    fitsTags: 0100000002000000
+  - text: Belikan 3 voucher belanja senilai Rp500.000 dan kirim kode vouchernya lewat
+      balasan email ini.
+    redFlagType: 5
+    fitsTags: 010000000200000004000000
+  - text: Instal aplikasi bantuan jarak jauh dari tautan berikut agar petugas kami
+      dapat membantu Anda.
+    redFlagType: 5
+    fitsTags: 010000000200000003000000
+  - text: Balas email ini dengan foto KTP dan selfie sambil memegang KTP untuk verifikasi.
+    redFlagType: 5
+    fitsTags: 000000000100000005000000
+  - text: Dana sebesar Rp8.500.000 salah masuk ke rekening Anda. Mohon kirim kembali
+      ke rekening 5520-77-1043.
+    redFlagType: 5
+    fitsTags: 05000000
+  - text: Teruskan email ini ke 5 rekan Anda untuk mengaktifkan bonus keamanan.
+    redFlagType: 5
+    fitsTags: 0300000004000000
   IncorrectLogos:
   - {fileID: 21300000, guid: 9176595d9b4301f47a4217439c7701b1, type: 3}
   - {fileID: 21300000, guid: d63ad064a46c429499690c0fc40895ce, type: 3}

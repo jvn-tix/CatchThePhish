@@ -158,7 +158,7 @@ public class InboxMessageGenerator : MonoBehaviour
             else if (mutationType == 2)
             {
                 FakeBodySnippet chosenSnippet = matchingBodies[Random.Range(0, matchingBodies.Count)];
-                instance.bodyText = $"{instance.bodyText}\n\n{chosenSnippet.text}";
+                instance.bodyText = $"{instance.bodyText}\n{chosenSnippet.text}";
                 if (chosenSnippet.redFlagType != RedFlagType.None && !instance.redFlags.Contains(chosenSnippet.redFlagType))
                     instance.redFlags.Add(chosenSnippet.redFlagType);
             }
