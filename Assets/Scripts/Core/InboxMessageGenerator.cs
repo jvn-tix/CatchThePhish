@@ -80,6 +80,30 @@ public class InboxMessageGenerator : MonoBehaviour
         return instance;
     }
 
+    private string InsertAfterFirstParagraph(string originalBody, string snippet)
+    {
+        if (string.IsNullOrEmpty(originalBody)) return snippet; // cek kosong atau ga, klo kosong langsung return
+
+        string cleanSnippet = (snippet ?? "").Trim();
+        string normalized = originalBody.Replace("\r\n", "\n"); // nyamain bentuk enter, di windows kadang \r\n, di mac/unity kadang \n, jadi disamain dulu
+
+        string[] doubleBlocks = normalized.Split(new[] { "\n\n" }, System.StringSplitOptions.None); // gunting setiap ketemu double enter, lalu disimpan di double block
+        if (doubleBlocks.Length >= 3)
+        {
+            doubleBlocks[1] = $"{doubleBlocks[1].TrimEnd()}\n\n{cleanSnippet}"; // tempel fake body di blok kedua (setelah paragraf pertama)
+            return string.Join("\n\n", doubleBlocks); // tempel lagi semua blok yang sudah digunting, jadi gabungin lagi
+        }
+
+        string[] lines = normalized.Split('\n'); // sama kek diatas cuman gunting setiap ketemu single enter, lalu disimpan di lines
+        if (lines.Length >= 3)
+        {
+            lines[1] = $"{lines[1].TrimEnd()}\n{cleanSnippet}";
+            return string.Join("\n", lines);
+        }
+
+        return $"{normalized}\n\n{snippet}";
+    }
+
     private void ApplyPhishingMutations(MessageInstance instance, CompanyEntry company, EmailTag emailTag)
     {
         instance.isPhishing = true;
@@ -158,7 +182,8 @@ public class InboxMessageGenerator : MonoBehaviour
             else if (mutationType == 2)
             {
                 FakeBodySnippet chosenSnippet = matchingBodies[Random.Range(0, matchingBodies.Count)];
-                instance.bodyText = $"{instance.bodyText}\n{chosenSnippet.text}";
+                instance.bodyText = InsertAfterFirstParagraph(instance.bodyText, chosenSnippet.text);
+
                 if (chosenSnippet.redFlagType != RedFlagType.None && !instance.redFlags.Contains(chosenSnippet.redFlagType))
                     instance.redFlags.Add(chosenSnippet.redFlagType);
             }

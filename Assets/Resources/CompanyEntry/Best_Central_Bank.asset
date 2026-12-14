@@ -49,8 +49,6 @@ MonoBehaviour:
   fakeBodies:
   - text: 'Akun Anda akan diblokir dalam 24 jam jika Anda tidak bertindak sekarang.
 
-
-
 '
     redFlagType: 3
     fitsTags: 060000000100000002000000

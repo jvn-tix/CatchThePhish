@@ -21,8 +21,8 @@ MonoBehaviour:
   senderDisplayName: Best Central Bank
   senderAddressOrNumber: security@bestcentralbank.example
   subject: Login baru terdeteksi di mobile banking BCB Anda
-  bodyText: "Yth. {PlayerFullName},\r\nKami mendeteksi login ke mobile banking Best
-    Central Bank Anda dari perangkat baru.\r\n\nTanggal dan waktu: {Date}, 09.42
+  bodyText: "Yth. {PlayerFullName},\n\r\nKami mendeteksi login ke mobile banking
+    Best Central Bank Anda dari perangkat baru.\r\n\nTanggal dan waktu: {Date}, 09.42
     WIB Perangkat: Ponsel Android Perkiraan lokasi: Jakarta, Indonesia\r\n\nJika
     ini memang Anda, tidak ada tindakan yang perlu dilakukan.\r\n\nJika ini bukan
     Anda, buka aplikasi Best Central Bank atau hubungi hotline kami di 1500-888 dan

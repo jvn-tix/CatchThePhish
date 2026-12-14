@@ -30,9 +30,13 @@ public class ValidationScorer : MonoBehaviour
         if (isCorrect) CorrectCount++;
         else IncorrectCount++;
 
-        string action = choseReport ? "Reported" : "Released";
-        string actual = message.isPhishing ? "Phising" : "Safe";
-        Debug.Log($"[Score] {(isCorrect ? "BENAR" : "SALAH")} | Aksi: {action} | Asli: {actual} | Total: {CorrectCount}/{ProcessedCount} (Akurasi: {AccuracyRatio * 100f:0}%)");
+        string action = choseReport ? "REPORTED" : "RELEASED";
+        string actual = message.isPhishing ? "PHISHING" : "SAFE";
+        string flags = (message.redFlags != null && message.redFlags.Count > 0)
+            ? string.Join(", ", message.redFlags)
+            : "None";
+
+        Debug.Log($"[Score] {(isCorrect ? "BENAR" : "SALAH")} | Aksi: {action} | Asli: {actual} | RedFlags: {flags} | Total: {CorrectCount}/{ProcessedCount} (Akurasi: {AccuracyRatio * 100f:0}%)");
 
         return isCorrect;
     }

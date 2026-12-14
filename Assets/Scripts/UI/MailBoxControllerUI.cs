@@ -8,7 +8,6 @@ public class MailBoxControllerUI : MonoBehaviour
     public enum MailTabType { ReviewQueue, Quarantine, Released }
 
     public InboxCoordinator coordinator;
-    public WebsiteChecker websiteChecker;
 
     [Header("List & Tabs")]
     public Transform listContainer;
@@ -23,6 +22,7 @@ public class MailBoxControllerUI : MonoBehaviour
     public CopyableLink copyableLink;
     public Button reportButton;
     public Button releaseButton;
+    public NotificationBannerUI notificationUI;
     private readonly List<MessageInstance> reviewQueue = new List<MessageInstance>();
     private readonly List<MessageInstance> quarantineList = new List<MessageInstance>();
     private readonly List<MessageInstance> releasedList = new List<MessageInstance>();
@@ -58,6 +58,11 @@ public class MailBoxControllerUI : MonoBehaviour
             SelectMessage(msg);
         }
         RefreshList();
+
+        if (notificationUI != null)
+        {
+            notificationUI.ShowNotification($"Email baru dari {msg.senderDisplayName}");
+        }
     }
 
     public void SetTab(int tabIndex)
