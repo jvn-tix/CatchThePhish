@@ -7,13 +7,19 @@ public class GameFlowController : MonoBehaviour
 
     [Header("Sub-Systems")]
     public DayClockManager clockManager;
+    public InboxCoordinator inboxCoordinator;
     public ValidationScorer scorer;
     public EconomyAndExpensesManager economyManager;
+
+    [Header("End of Day UI")]
+    public GameObject jobReportPanel;
 
     [Header("Day Progression")]
     public int currentDay = 1;
     public int maxDays = 5;
     [Range(0f, 1f)] public float requiredEndingAccuracy = 0.7f;
+
+    private bool caughtAdrianFinalTrap = false;
 
     public event Action<int> OnDayStarted;
     public event Action<string> OnGameOver;
@@ -33,19 +39,37 @@ public class GameFlowController : MonoBehaviour
     {
         if (economyManager != null)
             economyManager.OnTwoConsecutiveUnpaidDays += HandleFiredByExpenses;
+
+        if (clockManager != null)
+            clockManager.OnWorkdayEnded += HandleWorkdayEnded;
     }
 
     private void OnDisable()
     {
         if (economyManager != null)
             economyManager.OnTwoConsecutiveUnpaidDays -= HandleFiredByExpenses;
+
+        if (clockManager != null)
+            clockManager.OnWorkdayEnded -= HandleWorkdayEnded;
     }
 
+    private void Start()
+    {
+        StartDay(1);
+    }
+
+    // Dipanggil oleh InboxCoordinator.StartWorkday(day)
     public void StartDay(int day)
     {
         currentDay = Mathf.Clamp(day, 1, maxDays);
+        if (jobReportPanel != null) jobReportPanel.SetActive(false);
+
         scorer?.ResetDailyStats();
         economyManager?.ResetDailyModifiers();
+
+        if (inboxCoordinator != null)
+            inboxCoordinator.PrepareNewDay(currentDay);
+
         clockManager?.StartClock();
         OnDayStarted?.Invoke(currentDay);
     }
@@ -55,6 +79,22 @@ public class GameFlowController : MonoBehaviour
         if (scorer == null || economyManager == null) return;
         bool isCorrect = scorer.Evaluate(message, choseReport);
         economyManager.RecordDecisionOutcome(isCorrect);
+
+        if (currentDay == maxDays && message != null && message.sourceData != null)
+        {
+            if (message.sourceData.isScriptedStoryMessage && message.isPhishing && choseReport)
+            {
+                caughtAdrianFinalTrap = true;
+            }
+        }
+    }
+
+    private void HandleWorkdayEnded()
+    {
+        if (jobReportPanel != null)
+            jobReportPanel.SetActive(true);
+        else
+            CompleteDayAndGoNext();
     }
 
     public void CompleteDayAndGoNext()
@@ -66,7 +106,7 @@ public class GameFlowController : MonoBehaviour
             float acc = scorer != null ? scorer.AccuracyRatio : 1f;
             bool survivedExpenses = economyManager == null || economyManager.consecutiveUnpaidDays < 2;
 
-            if (acc >= requiredEndingAccuracy && survivedExpenses)
+            if (acc >= requiredEndingAccuracy && survivedExpenses && caughtAdrianFinalTrap)
                 OnEndingReached?.Invoke("Cybersecurity Hero: You exposed Adrian Cole's insider breach and protected NEXORA.");
             else
                 OnEndingReached?.Invoke("Data Breach: Too many phishing threats bypassed security.");
@@ -84,7 +124,12 @@ public class GameFlowController : MonoBehaviour
 
     public void RestartGame()
     {
+        caughtAdrianFinalTrap = false;
         economyManager?.ResetEconomyForNewRun();
-        StartDay(1);
+
+        if (inboxCoordinator != null)
+            inboxCoordinator.StartWorkday(1);
+        else
+            StartDay(1);
     }
 }

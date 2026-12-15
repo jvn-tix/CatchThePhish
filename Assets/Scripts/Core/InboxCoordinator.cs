@@ -9,7 +9,9 @@ public class InboxCoordinator : MonoBehaviour
 
     [Header("UI References")]
     public MailBoxControllerUI mailBoxUI;
+    public StoryPopupPanelUI storyPopupUI; // <-- Slot baru untuk panel pop-up story
     public NotificationBannerUI notificationUI;
+
 
     [Header("Spawn Settings")]
     public float randomSpawnIntervalSeconds = 16f;
@@ -17,10 +19,26 @@ public class InboxCoordinator : MonoBehaviour
 
     private DayClockManager clock => flowController != null ? flowController.clockManager : null;
 
-    private System.Collections.IEnumerator Start()
+    private void Start()
     {
-        yield return null; // Tunggu 1 frame agar semua Awake/OnEnable selesai
-        StartWorkday(1);
+        if (storylineDirector == null)
+            storylineDirector = GetComponent<StorylineDirector>();
+
+        if (storylineDirector != null)
+        {
+            storylineDirector.OnStoryMessageTriggered -= HandleStoryMessageTriggered;
+            storylineDirector.OnStoryMessageTriggered += HandleStoryMessageTriggered;
+        }
+    }
+
+
+    public void PrepareNewDay(int day)
+    {
+        Debug.Log("InboxCoordinator: Preparing new day " + day);
+        if (mailBoxUI != null) mailBoxUI.ClearAll();
+        spawnCountdown = 3f;
+        if(storylineDirector != null) storylineDirector.PrepareDay(day);
+        else Debug.LogWarning("InboxCoordinator: StorylineDirector reference is missing, cannot prepare day " + day);
     }
 
     private void OnEnable()
@@ -73,11 +91,17 @@ public class InboxCoordinator : MonoBehaviour
     private void HandleStoryMessageTriggered(MessageData data)
     {
         if (data == null) return;
-        string clockLabel = clock != null
-            ? DayClockManager.FormatMinutes(clock.CurrentMinutes)
-            : "07:00";
-        DeliverMessage(new MessageInstance(data, clockLabel));
+
+        if (storyPopupUI != null)
+        {
+            storyPopupUI.ShowStoryMessage(data);
+        }
+        else
+        {
+            Debug.LogWarning("InboxCoordinator: storyPopupUI belum di-assign di Inspector!");
+        }
     }
+
 
     public void DeliverMessage(MessageInstance msg)
     {

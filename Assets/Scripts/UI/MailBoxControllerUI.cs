@@ -113,7 +113,7 @@ public class MailBoxControllerUI : MonoBehaviour
         if (senderText != null) senderText.text = $"{msg.senderDisplayName} <{msg.senderAddressOrNumber}>";
         if (subjectText != null) subjectText.text = string.IsNullOrEmpty(msg.subject) ? "(No Subject)" : msg.subject;
         if (bodyText != null) bodyText.text = msg.bodyText;
-        if (copyableLink != null) copyableLink.SetLinkData(msg.displayedLinkText);
+        if (copyableLink != null) copyableLink.SetLinkData($"Link Attached: {msg.displayedLinkText}");
         
         bool interactable = !msg.isProcessed;
         if (reportButton != null) reportButton.interactable = interactable;
@@ -125,7 +125,7 @@ public class MailBoxControllerUI : MonoBehaviour
         if (senderText != null) senderText.text = "";
         if(senderLogoImage != null) senderLogoImage.gameObject.SetActive(false);
         if (subjectText != null) subjectText.text = "";
-        if (bodyText != null) bodyText.text = "Pilih email untuk diperiksa.";
+        if (bodyText != null) bodyText.text = "";
         if (copyableLink != null) copyableLink.SetLinkData("");
         if (reportButton != null) reportButton.interactable = false;
         if (releaseButton != null) releaseButton.interactable = false;

@@ -28,11 +28,11 @@ MonoBehaviour:
     dari @bestcentralbank.example.\r\n\n3. Jangan klik tautan dari pesan yang tidak
     Anda harapkan. Buka aplikasi atau ketik sendiri alamat situs web kami.\r\n\n4.
     Laporkan pesan mencurigakan ke security@bestcentralbank.example.\r\n\nInformasi
-    selengkapnya dapat dibaca di halaman tips keamanan kami di www.bestcentralbank.example/security-tips.\r\n\nTim
-    Keamanan Best Central Bank\r\n\nBest Central Bank \xB7 Hotline 1500-888 \xB7
-    Kami tidak akan pernah meminta kata sandi, PIN, atau OTP melalui email. \xB7
-    \xA9 2026 Best Central Bank"
-  displayedLinkText: 
+    selengkapnya dapat dibaca di halaman tips keamanan kami\r\n\nTim Keamanan Best
+    Central Bank\r\n\nBest Central Bank \xB7 Hotline 1500-888 \xB7 Kami tidak akan
+    pernah meminta kata sandi, PIN, atau OTP melalui email. \xB7 \xA9 2026 Best Central
+    Bank"
+  displayedLinkText: www.bestcentralbank.example/security-tips.
   isPhishing: 0
   redFlags: 
   isScriptedStoryMessage: 0

@@ -27,10 +27,10 @@ MonoBehaviour:
     banking, dan transfer\r\n\nSelama waktu tersebut layanan di atas tidak dapat
     digunakan. Pembayaran dengan kartu dan penarikan tunai di ATM tetap berjalan
     seperti biasa. Anda tidak perlu melakukan tindakan apa pun.\r\n\nInformasi terbaru
-    dapat dilihat di halaman status layanan resmi kami www.bestcentralbank.example/service-status.\r\n\nMohon
-    maaf atas ketidaknyamanan ini. Layanan Nasabah Best Central Bank\r\n\nBest Central
-    Bank \xB7 Hotline 1500-888 \xB7 Kami tidak akan pernah meminta kata sandi, PIN,
-    atau OTP melalui email. \xB7 \xA9 2026 Best Central Bank"
+    dapat dilihat di halaman status layanan resmi kami\r\n\nMohon maaf atas ketidaknyamanan
+    ini. Layanan Nasabah Best Central Bank\r\n\nBest Central Bank \xB7 Hotline 1500-888
+    \xB7 Kami tidak akan pernah meminta kata sandi, PIN, atau OTP melalui email.
+    \xB7 \xA9 2026 Best Central Bank"
   displayedLinkText: 'www.bestcentralbank.example/service-status. '
   isPhishing: 0
   redFlags: 

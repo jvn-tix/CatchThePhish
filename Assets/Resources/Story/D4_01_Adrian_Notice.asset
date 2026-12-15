@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85bb96a4c53b7e04bbe0a7c080d50e0b, type: 3}
+  m_Name: D4_01_Adrian_Notice
+  m_EditorClassIdentifier: Assembly-CSharp::MessageData
+  messageId: 
+  channel: 0
+  company: {fileID: 0}
+  tag: 1
+  minDay: 4
+  maxDay: 4
+  senderDisplayName: Adrian Cole
+  senderAddressOrNumber: adrian.cole@nexora.example
+  subject: Internal Security Notice
+  bodyText: 'Hello Everyone,
+
+    
+
+    We have detected unusual activity within
+    our internal network.
+
+
+    Please disregard any unofficial emails regarding
+    this incident. Our IT team is currently reviewing the situation and ensuring
+    that all systems remain secure.
+
+    We will provide further updates if necessary.
+
+    
+
+    Best
+    regards,
+
+    Adrian Cole
+
+    Senior IT Administrator'
+  displayedLinkText: 
+  isPhishing: 0
+  redFlags: 
+  isScriptedStoryMessage: 1
