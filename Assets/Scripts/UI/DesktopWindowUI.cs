@@ -16,6 +16,11 @@ public class DesktopWindowUI : MonoBehaviour
         if (officeViewRoot != null) officeViewRoot.SetActive(false);
         if (desktopViewRoot != null) desktopViewRoot.SetActive(true);
         if (desktopAppGrid != null) desktopAppGrid.SetActive(true);
+
+        if (GameFlowController.Instance != null)
+        {
+            GameFlowController.Instance.StartFromDesktop();
+        }
     }
 
     public void ReturnToOffice()

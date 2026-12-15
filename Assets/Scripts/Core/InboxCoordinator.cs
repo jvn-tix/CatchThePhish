@@ -9,42 +9,26 @@ public class InboxCoordinator : MonoBehaviour
 
     [Header("UI References")]
     public MailBoxControllerUI mailBoxUI;
-    public StoryPopupPanelUI storyPopupUI; // <-- Slot baru untuk panel pop-up story
+    public StoryPopupPanelUI storyPopupUI;
     public NotificationBannerUI notificationUI;
-
 
     [Header("Spawn Settings")]
     public float randomSpawnIntervalSeconds = 16f;
     private float spawnCountdown;
 
-    private DayClockManager clock => flowController != null ? flowController.clockManager : null;
+    private bool isOvertimeStopped = false;
 
-    private void Start()
+    private void Awake()
     {
         if (storylineDirector == null)
             storylineDirector = GetComponent<StorylineDirector>();
-
-        if (storylineDirector != null)
-        {
-            storylineDirector.OnStoryMessageTriggered -= HandleStoryMessageTriggered;
-            storylineDirector.OnStoryMessageTriggered += HandleStoryMessageTriggered;
-        }
-    }
-
-
-    public void PrepareNewDay(int day)
-    {
-        Debug.Log("InboxCoordinator: Preparing new day " + day);
-        if (mailBoxUI != null) mailBoxUI.ClearAll();
-        spawnCountdown = 3f;
-        if(storylineDirector != null) storylineDirector.PrepareDay(day);
-        else Debug.LogWarning("InboxCoordinator: StorylineDirector reference is missing, cannot prepare day " + day);
     }
 
     private void OnEnable()
     {
         if (storylineDirector != null)
         {
+            storylineDirector.OnStoryMessageTriggered -= HandleStoryMessageTriggered;
             storylineDirector.OnStoryMessageTriggered += HandleStoryMessageTriggered;
         }
     }
@@ -57,18 +41,42 @@ public class InboxCoordinator : MonoBehaviour
         }
     }
 
+    public void ResetForNewDay()
+    {
+        isOvertimeStopped = false;
+    }
+
+    public void StopOvertime()
+    {
+        isOvertimeStopped = true;
+    }
+
+    public void PrepareNewDay(int day)
+    {
+        Debug.Log("InboxCoordinator: Preparing new day " + day);
+        if (mailBoxUI != null) mailBoxUI.ClearAll();
+        spawnCountdown = 8f;
+        if (storylineDirector != null) storylineDirector.PrepareDay(day);
+        else Debug.LogWarning("InboxCoordinator: StorylineDirector reference is missing, cannot prepare day " + day);
+
+        ResetForNewDay();
+    }
+
     public void StartWorkday(int day)
     {
-        if (mailBoxUI != null) mailBoxUI.ClearAll();
-
-        spawnCountdown = 3f;
-        if (storylineDirector != null) storylineDirector.PrepareDay(day);
-        if (flowController != null) flowController.StartDay(day);
+        if(flowController != null)
+        {
+            flowController.StartDay(day);
+        }
+        else
+        {
+            PrepareNewDay(day);
+        }
     }
 
     private void Update()
     {
-        if (flowController == null || clock == null || !clock.IsRunning) return;
+        if (flowController == null || clock == null || !clock.IsRunning || isOvertimeStopped) return;
 
         if (storylineDirector != null)
         {
@@ -102,7 +110,6 @@ public class InboxCoordinator : MonoBehaviour
         }
     }
 
-
     public void DeliverMessage(MessageInstance msg)
     {
         Debug.Log($"InboxCoordinator: Delivering message {msg.instanceId} from {msg.senderDisplayName} ({msg.channel})");
@@ -124,12 +131,16 @@ public class InboxCoordinator : MonoBehaviour
     public void ProcessDecision(MessageInstance msg, bool choseReport)
     {
         if (msg == null || msg.isProcessed || flowController == null) return;
-
-        flowController.SubmitMessageDecision(msg, choseReport);
+        msg.isProcessed = true; // [DITAMBAHKAN] Cegah klik ganda
 
         if (msg.channel == MessageChannel.MailBox && mailBoxUI != null)
         {
             mailBoxUI.MoveProcessedMessage(msg, choseReport);
         }
+
+        flowController.SubmitMessageDecision(msg, choseReport);
     }
+
+    public bool HasUnresolvedMessages => mailBoxUI != null && mailBoxUI.HasPendingMessages;
+    private DayClockManager clock => flowController != null ? flowController.clockManager : null;
 }

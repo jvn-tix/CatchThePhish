@@ -20,6 +20,7 @@ public class GameFlowController : MonoBehaviour
     [Range(0f, 1f)] public float requiredEndingAccuracy = 0.7f;
 
     private bool caughtAdrianFinalTrap = false;
+    private bool hasStartedFirstDay = false;
 
     public event Action<int> OnDayStarted;
     public event Action<string> OnGameOver;
@@ -53,8 +54,11 @@ public class GameFlowController : MonoBehaviour
             clockManager.OnWorkdayEnded -= HandleWorkdayEnded;
     }
 
-    private void Start()
+    public void StartFromDesktop()
     {
+        if (hasStartedFirstDay) return;
+        hasStartedFirstDay = true;
+
         StartDay(1);
     }
 

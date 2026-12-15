@@ -155,4 +155,5 @@ public class MailBoxControllerUI : MonoBehaviour
         }
     }
     public MessageInstance CurrentMessage => currentMessage;
+    public bool HasPendingMessages => reviewQueue.Count > 0;
 }
