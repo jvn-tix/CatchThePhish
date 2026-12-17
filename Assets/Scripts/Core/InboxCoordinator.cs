@@ -10,7 +10,6 @@ public class InboxCoordinator : MonoBehaviour
     [Header("UI References")]
     public MailBoxControllerUI mailBoxUI;
     public StoryPopupPanelUI storyPopupUI;
-    public NotificationBannerUI notificationUI;
 
     [Header("Spawn Settings")]
     public float randomSpawnIntervalSeconds = 16f;
@@ -118,13 +117,6 @@ public class InboxCoordinator : MonoBehaviour
         if (msg.channel == MessageChannel.MailBox && mailBoxUI != null)
         {
             mailBoxUI.ReceiveMessage(msg);
-        }
-
-        if (notificationUI != null)
-        {
-            string kind = msg.channel == MessageChannel.MailBox ? "Email Masuk" : "SMS Masuk";
-            string detail = !string.IsNullOrEmpty(msg.subject) ? msg.subject : msg.senderDisplayName;
-            notificationUI.ShowNotification($"{kind}: {detail}");
         }
     }
 

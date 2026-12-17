@@ -2162,7 +2162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e77c390b6318294aa32d7d6110127c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayClockManager
-  realSecondsPerInGameHour: 60
+  realSecondsPerInGameHour: 45
 --- !u!114 &277607715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2180,7 +2180,6 @@ MonoBehaviour:
   storylineDirector: {fileID: 277607717}
   mailBoxUI: {fileID: 868678013}
   storyPopupUI: {fileID: 516790001}
-  notificationUI: {fileID: 0}
   randomSpawnIntervalSeconds: 16
 --- !u!4 &277607716
 Transform:
@@ -17034,8 +17033,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 10, y: 0}
+  m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2140429034
 MonoBehaviour:
@@ -17090,7 +17089,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
