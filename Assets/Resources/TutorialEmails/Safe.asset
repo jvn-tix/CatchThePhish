@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85bb96a4c53b7e04bbe0a7c080d50e0b, type: 3}
+  m_Name: Safe
+  m_EditorClassIdentifier: Assembly-CSharp::MessageData
+  messageId: 
+  channel: 0
+  company: {fileID: 11400000, guid: ba4827acaacec0d4f9df2dfffadbab73, type: 2}
+  tag: 0
+  minDay: 1
+  maxDay: 5
+  senderDisplayName: HR Best Central Bank
+  senderAddressOrNumber: no-reply@bestcentralbank.example
+  subject: Konfirmasi Rekening Payroll Karyawan NEXORA
+  bodyText: 'Halo Karyawan NEXORA,
+
+    
+
+    Selamat bergabung! Data rekening
+    Best Central Bank (BCB) Anda untuk penerimaan gaji bulanan telah berhasil terhubung
+    dengan sistem payroll perusahaan.
+
+    
+
+    Tidak ada tindakan lebih lanjut
+    yang diperlukan saat ini. Informasi slip gaji akan dikirimkan secara rutin pada
+    tanggal penggajian.
+
+    
+
+    Jika Anda memiliki pertanyaan terkait layanan
+    perbankan, silakan hubungi tim kami melalui kanal resmi.
+
+    
+
+    Salam hangat,
+
+    Tim
+    Layanan Nasabah
+
+    Best Central Bank'
+  displayedLinkText: https://portal.bestcentralbank.example
+  isPhishing: 0
+  redFlags: 
+  isScriptedStoryMessage: 1

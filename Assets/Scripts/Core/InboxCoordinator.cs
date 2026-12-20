@@ -6,6 +6,7 @@ public class InboxCoordinator : MonoBehaviour
     public GameFlowController flowController;
     public InboxMessageGenerator messageGenerator;
     public StorylineDirector storylineDirector;
+    public TutorialManager tutorialManager;
 
     [Header("UI References")]
     public MailBoxControllerUI mailBoxUI;
@@ -13,7 +14,7 @@ public class InboxCoordinator : MonoBehaviour
 
     [Header("Spawn Settings")]
     public float randomSpawnIntervalSeconds = 16f;
-    private float spawnCountdown;
+    [HideInInspector] public float spawnCountdown;
 
     private bool isOvertimeStopped = false;
 
@@ -63,7 +64,7 @@ public class InboxCoordinator : MonoBehaviour
 
     public void StartWorkday(int day)
     {
-        if(flowController != null)
+        if (flowController != null)
         {
             flowController.StartDay(day);
         }
@@ -75,6 +76,9 @@ public class InboxCoordinator : MonoBehaviour
 
     private void Update()
     {
+        // Tahan email acak & story selama tutorial Adrian aktif
+        if (tutorialManager != null && tutorialManager.IsTutorialActive) return;
+
         if (flowController == null || clock == null || !clock.IsRunning || isOvertimeStopped) return;
 
         if (storylineDirector != null)
@@ -109,10 +113,24 @@ public class InboxCoordinator : MonoBehaviour
         }
     }
 
+    public void SendDirectMessage(MessageData data)
+    {
+        if (data == null || mailBoxUI == null) return;
+
+        string clockLabel = clock != null ? DayClockManager.FormatMinutes(clock.CurrentMinutes) : "07:00";
+
+        MessageInstance msg = messageGenerator != null
+            ? messageGenerator.GenerateTutorialMessage(data, clockLabel, "Best Central Bank")
+            : new MessageInstance(data, clockLabel);
+
+        DeliverMessage(msg);
+    }
+
+
     public void DeliverMessage(MessageInstance msg)
     {
-        Debug.Log($"InboxCoordinator: Delivering message {msg.instanceId} from {msg.senderDisplayName} ({msg.channel})");
         if (msg == null) return;
+        Debug.Log($"InboxCoordinator: Delivering message {msg.instanceId} from {msg.senderDisplayName} ({msg.channel})");
 
         if (msg.channel == MessageChannel.MailBox && mailBoxUI != null)
         {
@@ -123,11 +141,16 @@ public class InboxCoordinator : MonoBehaviour
     public void ProcessDecision(MessageInstance msg, bool choseReport)
     {
         if (msg == null || msg.isProcessed || flowController == null) return;
-        msg.isProcessed = true; // [DITAMBAHKAN] Cegah klik ganda
+        msg.isProcessed = true;
 
         if (msg.channel == MessageChannel.MailBox && mailBoxUI != null)
         {
             mailBoxUI.MoveProcessedMessage(msg, choseReport);
+        }
+
+        if (tutorialManager != null && tutorialManager.IsTutorialActive)
+        {
+            tutorialManager.NotifyDecisionMade(choseReport);
         }
 
         flowController.SubmitMessageDecision(msg, choseReport);

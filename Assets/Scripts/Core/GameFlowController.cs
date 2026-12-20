@@ -10,6 +10,8 @@ public class GameFlowController : MonoBehaviour
     public InboxCoordinator inboxCoordinator;
     public ValidationScorer scorer;
     public EconomyAndExpensesManager economyManager;
+    public NotificationBannerUI notificationBanner;
+    public TutorialManager tutorialManager;
 
     [Header("End of Day UI")]
     public GameObject jobReportPanel;
@@ -54,6 +56,15 @@ public class GameFlowController : MonoBehaviour
             clockManager.OnWorkdayEnded -= HandleWorkdayEnded;
     }
 
+    private void Start()
+    {
+        if (currentDay == 1 && tutorialManager != null)
+        {
+            tutorialManager.StartDay1Tutorial();
+        }
+    }
+
+
     public void StartFromDesktop()
     {
         if (hasStartedFirstDay) return;
@@ -74,15 +85,33 @@ public class GameFlowController : MonoBehaviour
         if (inboxCoordinator != null)
             inboxCoordinator.PrepareNewDay(currentDay);
 
-        clockManager?.StartClock();
+        if (tutorialManager != null && tutorialManager.IsTutorialActive)
+        {
+            clockManager?.PauseClock();
+        }
+        else
+        {
+            clockManager?.StartClock();
+        }
+
         OnDayStarted?.Invoke(currentDay);
     }
 
     public void SubmitMessageDecision(MessageInstance message, bool choseReport)
     {
         if (scorer == null || economyManager == null) return;
+        if (tutorialManager != null && tutorialManager.IsTutorialActive) return;
+
         bool isCorrect = scorer.Evaluate(message, choseReport);
         economyManager.RecordDecisionOutcome(isCorrect);
+
+        if(!isCorrect && notificationBanner != null)
+        {
+            string reason = message.isPhishing ? "Anda gagal melaporkan email phishing." : "Anda melaporkan email yang sah sebagai phishing.";
+            
+            Color errorRed = new Color(0.82f, 0.2f, 0.2f, 0.95f);
+            notificationBanner.ShowNotification(reason, errorRed);
+        }
 
         if (currentDay == maxDays && message != null && message.sourceData != null)
         {

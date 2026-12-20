@@ -28,6 +28,19 @@ public class DayClockManager : MonoBehaviour
         IsRunning = false;
     }
 
+    public void PauseClock()
+    {
+        IsRunning = false;
+    }
+
+    public void ResumeClock()
+    {
+        if (currentMinutes < EndMinutes)
+        {
+            IsRunning = true;
+        }
+    }
+
     private void Update()
     {
         if (!IsRunning) return;

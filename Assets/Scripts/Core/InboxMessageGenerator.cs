@@ -195,4 +195,40 @@ public class InboxMessageGenerator : MonoBehaviour
             }
         }
     }
+
+    public MessageInstance GenerateTutorialMessage(MessageData data, string currentTimeString, string companyName = "Best Central Bank")
+    {
+        if (data == null) return null;
+
+        MessageInstance instance = new MessageInstance(data, currentTimeString);
+
+        // Ganti placeholder jika ada
+        if (!string.IsNullOrEmpty(instance.bodyText))
+        {
+            instance.bodyText = instance.bodyText
+                .Replace("{PlayerFullName}", playerFullName)
+                .Replace("{Date}", "8 Desember 2026");
+        }
+
+        // Jika email tutorial adalah phishing, ambil logo salah dari CompanyEntry
+        if (data.isPhishing)
+        {
+            CompanyEntry targetCompany = directoryEntries.Find(c => c != null && c.entityName == companyName);
+            if (targetCompany != null && targetCompany.IncorrectLogos != null && targetCompany.IncorrectLogos.Count > 0)
+            {
+                Sprite wrongLogo = targetCompany.IncorrectLogos[Random.Range(0, targetCompany.IncorrectLogos.Count)];
+                if (wrongLogo != null)
+                {
+                    instance.senderLogo = wrongLogo;
+                    if (!instance.redFlags.Contains(RedFlagType.IncorrectBranding))
+                    {
+                        instance.redFlags.Add(RedFlagType.IncorrectBranding);
+                    }
+                }
+            }
+        }
+
+        return instance;
+    }
+
 }

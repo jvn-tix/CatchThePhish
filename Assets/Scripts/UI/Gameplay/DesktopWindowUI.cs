@@ -7,6 +7,9 @@ public class DesktopWindowUI : MonoBehaviour
     public GameObject officeViewRoot;
     public GameObject desktopViewRoot;
 
+    [Header("Tutorial Reference")]
+    public TutorialManager tutorialManager; // [DITAMBAHKAN]
+
     [Header("Desktop Launcher & App Windows")]
     public GameObject desktopAppGrid; // Kumpulan ikon aplikasi di layar utama PC
     public List<GameObject> appWindows = new List<GameObject>();
@@ -20,6 +23,12 @@ public class DesktopWindowUI : MonoBehaviour
         if (GameFlowController.Instance != null)
         {
             GameFlowController.Instance.StartFromDesktop();
+        }
+
+        // [DIPERBAIKI] Pakai huruf 't' kecil (nama variabel, bukan nama class)
+        if (tutorialManager != null)
+        {
+            tutorialManager.NotifyDesktopOpened();
         }
     }
 
@@ -44,6 +53,12 @@ public class DesktopWindowUI : MonoBehaviour
 
         targetWindow.SetActive(true);
         targetWindow.transform.SetAsLastSibling();
+
+        // [DITAMBAHKAN] Beri tahu TutorialManager aplikasi mana yang dibuka
+        if (tutorialManager != null)
+        {
+            tutorialManager.NotifyAppOpened(targetWindow.name);
+        }
     }
 
     /// <summary>
