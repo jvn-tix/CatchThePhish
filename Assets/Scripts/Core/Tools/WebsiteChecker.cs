@@ -53,6 +53,8 @@ public class WebsiteChecker : MonoBehaviour
 
         ShowResults();
 
+        FindAnyObjectByType<TutorialManager>()?.NotifyLinkChecked();
+
         string domain = ExtractDomain(raw);
         if (registeredDomainLabel != null)
             registeredDomainLabel.text = domain;

@@ -74,6 +74,38 @@ public class MailBoxControllerUI : MonoBehaviour
     private void Decide(bool choseReport)
     {
         if (currentMessage == null || currentMessage.isProcessed || coordinator == null) return;
+
+        TutorialManager tutorial = FindAnyObjectByType<TutorialManager>();
+        if(tutorial != null && tutorial.IsTutorialActive)
+        {
+            if(tutorial.CurrentStep == TutorialManager.TutorialStep.ReleaseSafeEmail)
+            {
+                if(choseReport || currentMessage.isPhishing)
+                {
+                    if(notificationUI != null)
+                    {
+                        notificationUI.ShowNotification("Ikuti instruksi tutorial");
+                    }
+                }
+            }
+            else if (tutorial.CurrentStep == TutorialManager.TutorialStep.ReportPhishEmail)
+            {
+                if (!choseReport || !currentMessage.isPhishing)
+                {
+                    if (notificationUI != null)
+                        notificationUI.ShowNotification("Ikuti instruksi tutorial");
+                    return;
+                }
+            }
+            else
+            {
+                // Di luar step Release/Report (misal masih baca rules / cek link), cegah keputusan dulu
+                if (notificationUI != null)
+                    notificationUI.ShowNotification("Selesaikan instruksi tutorial terlebih dahulu.");
+                return;
+            }
+        }
+
         coordinator.ProcessDecision(currentMessage, choseReport);
     }
 

@@ -123,7 +123,7 @@ public class TutorialManager : MonoBehaviour
                 if (nextButton != null) nextButton.gameObject.SetActive(true);
                 break;
             case TutorialStep.ExplainPhishLink:
-                CurrentStep = TutorialStep.ReportPhishEmail;
+                CurrentStep = TutorialStep.OpenWebsiteChecker;
                 if (nextButton != null) nextButton.gameObject.SetActive(false);
                 break;
             case TutorialStep.Completed:
@@ -168,7 +168,7 @@ public class TutorialManager : MonoBehaviour
 
         if (CurrentStep == TutorialStep.CheckLinkInWebChecker)
         {
-            CurrentStep = TutorialStep.OpenRules;
+            CurrentStep = TutorialStep.ReportPhishEmail;
             UpdateUI();
         }
     }
@@ -179,7 +179,7 @@ public class TutorialManager : MonoBehaviour
 
         if (CurrentStep == TutorialStep.ReleaseSafeEmail && !choseReport)
         {
-            CurrentStep = TutorialStep.OpenWebsiteChecker;
+            CurrentStep = TutorialStep.OpenRules;
             UpdateUI();
         }
         else if (CurrentStep == TutorialStep.ReportPhishEmail && choseReport)
@@ -213,16 +213,16 @@ public class TutorialManager : MonoBehaviour
                 PlayTypewriter("<b>Adrian Cole:</b>\nPertama, buka ikon <b>MailBox</b>. Aku sudah kirim 2 email contoh (1 aman, 1 palsu) buat latihan.");
                 break;
             case TutorialStep.InspectCompanyDir:
-                PlayTypewriter("<b>Adrian Cole:</b>\nLihat email pertama. Untuk memastikan logo & domain pengirimnya asli, coba buka <b>Company Directory</b>.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nLihat email pertama. Untuk memastikan logo & domain pengirimnya asli, coba buka <b>Company Directory</b>. Kamu bisa menggeser atau memperbesar/memperkecil jendelanya biar bisa dilihat berdampingan!");
                 break;
             case TutorialStep.ReleaseSafeEmail:
                 PlayTypewriter("<b>Adrian Cole:</b>\nDi <b>Company Directory</b> tertulis logo dan domain resminya cocok! Kembali ke MailBox dan klik <b>Release</b> pada email aman tadi.");
                 break;
             case TutorialStep.OpenWebsiteChecker:
-                PlayTypewriter("<b>Adrian Cole:</b>\nMantap! Nah, email kedua punya link mencurigakan. Coba <b>tekan/salin link</b> di dalam email itu, lalu buka <b>Website Checker</b>!");
+                PlayTypewriter("<b>Adrian Cole:</b>\nCoba <b>salin link</b> mencurigakan tadi, lalu buka <b>Website Checker</b>!");
                 break;
             case TutorialStep.CheckLinkInWebChecker:
-                PlayTypewriter("<b>Adrian Cole:</b>\nSekarang <b>masukkan link</b> yang tadi ke kolom input di <b>Website Checker</b> lalu tekan tombol <b>Check</b> untuk melihat apakah link-nya aman atau palsu!");
+                PlayTypewriter("<b>Adrian Cole:</b>\nSekarang <b>masukkan link</b> yang tadi ke kolom input dengan ctrl+v di <b>Website Checker</b> lalu tekan tombol <b>Check</b> untuk melihat apakah link-nya aman atau palsu!");
                 break;
             case TutorialStep.OpenRules:
                 PlayTypewriter("<b>Adrian Cole:</b>\nBagus! Sekarang coba buka <b>rules.txt</b> supaya kamu tahu ciri-ciri lengkap email phishing.");
@@ -231,16 +231,16 @@ public class TutorialManager : MonoBehaviour
                 PlayTypewriter("<b>Adrian Cole:</b>\nDi sini daftar aturannya. Kamu juga punya <b>Magnifying Glass</b> untuk mencocokkan logo atau teks pengirim di email dengan <b>rules.txt</b> agar bisa langsung tahu apakah itu phishing atau bukan—tapi ingat, alat ini <b>cuma bisa dipakai 3 kali sehari</b>! Klik <b>Lanjut</b>.");
                 break;
             case TutorialStep.ExplainPhishSender:
-                PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>pertama</b>! Lihat alamat pengirimnya: <b>admin@b3stcentralbank.net</b>. Pakai angka <b>3</b> dan bukan domain resmi di <b>CompanyDir</b>! Klik <b>Lanjut</b>.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>pertama</b>! Lihat alamat pengirimnya: <b>admin@b3stcentralbank.net</b>. Pakai angka <b>3</b> dan bukan domain resmi di <b>Company Directory</b>! Klik <b>Lanjut</b>.");
                 break;
             case TutorialStep.ExplainPhishSubject:
                 PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>kedua</b>! Perhatikan judulnya ada kata <b>[URGENT]</b>. Email phishing sering memakai nada mendesak biar kamu panik dan tidak teliti. Klik <b>Lanjut</b>.");
                 break;
             case TutorialStep.ExplainPhishLink:
-                PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>ketiga</b>! Link di bawah mengarah ke <b>bestcentralbank-verifikasi.xyz</b>—domain mencurigakan dan gagal di <b>Website Checker</b>. Klik <b>Lanjut</b>.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>ketiga</b>! Link di bawah mengarah ke <b>bestcentralbank-verifikasi.xyz</b>—kelihatan mencurigakan banget! Ayo kita buktikan. Klik <b>Lanjut</b>.");
                 break;
             case TutorialStep.ReportPhishEmail:
-                PlayTypewriter("<b>Adrian Cole:</b>\nSekarang kembali ke MailBox dan klik <b>Report</b> pada email palsu tadi!");
+                PlayTypewriter("<b>Adrian Cole:</b>\nNahkan, linknya palus, sekarang kembali ke MailBox dan klik <b>Report</b> pada email palsu tadi!");
                 break;
             case TutorialStep.Completed:
                 PlayTypewriter("<b>Adrian Cole:</b>\nKeren, kamu sudah siap! Sekarang kerjaan sebenarnya dan story hari pertama dimulai. Semoga sukses!");
