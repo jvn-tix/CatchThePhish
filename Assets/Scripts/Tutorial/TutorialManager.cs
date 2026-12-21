@@ -15,6 +15,7 @@ public class TutorialManager : MonoBehaviour
         InspectCompanyDir,
         ReleaseSafeEmail,
         OpenWebsiteChecker,
+        CheckLinkInWebChecker,  // [BARU] Step khusus masukkan & cek link di Website Checker
         OpenRules,
         ExplainRulesAndMagnifier,
         ExplainPhishSender,     // Red Flag 1: Alamat pengirim palsu
@@ -40,6 +41,7 @@ public class TutorialManager : MonoBehaviour
     public GameObject mailboxHighlight;
     public GameObject companyDirHighlight;
     public GameObject webCheckerHighlight;
+    public GameObject webCheckerInputHighlight; // [BARU] Highlight input / tombol cek di WebChecker
     public GameObject rulesHighlight;
     public GameObject releaseBtnHighlight;
     public GameObject reportBtnHighlight;
@@ -147,13 +149,26 @@ public class TutorialManager : MonoBehaviour
         }
         else if (CurrentStep == TutorialStep.OpenWebsiteChecker && appWindowName.Contains("WebChecker"))
         {
-            CurrentStep = TutorialStep.OpenRules;
+            // [UBAH] Lanjut ke step memasukkan & mengecek link
+            CurrentStep = TutorialStep.CheckLinkInWebChecker;
             UpdateUI();
         }
         else if (CurrentStep == TutorialStep.OpenRules && appWindowName.Contains("Rulebook"))
         {
             CurrentStep = TutorialStep.ExplainRulesAndMagnifier;
             if (nextButton != null) nextButton.gameObject.SetActive(true);
+            UpdateUI();
+        }
+    }
+
+    // [BARU] Panggil fungsi ini dari script WebsiteChecker saat pemain menekan tombol Check/Scan link
+    public void NotifyLinkChecked()
+    {
+        if (!IsTutorialActive) return;
+
+        if (CurrentStep == TutorialStep.CheckLinkInWebChecker)
+        {
+            CurrentStep = TutorialStep.OpenRules;
             UpdateUI();
         }
     }
@@ -198,19 +213,22 @@ public class TutorialManager : MonoBehaviour
                 PlayTypewriter("<b>Adrian Cole:</b>\nPertama, buka ikon <b>MailBox</b>. Aku sudah kirim 2 email contoh (1 aman, 1 palsu) buat latihan.");
                 break;
             case TutorialStep.InspectCompanyDir:
-                PlayTypewriter("<b>Adrian Cole:</b>\nLihat email pertama. Untuk memastikan logo & domain pengirimnya asli, coba buka <b>CompanyDir</b>.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nLihat email pertama. Untuk memastikan logo & domain pengirimnya asli, coba buka <b>Company Directory</b>.");
                 break;
             case TutorialStep.ReleaseSafeEmail:
-                PlayTypewriter("<b>Adrian Cole:</b>\nDi <b>CompanyDir</b> tertulis logo dan domain resminya cocok! Kembali ke MailBox dan klik <b>Release</b> pada email aman tadi.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nDi <b>Company Directory</b> tertulis logo dan domain resminya cocok! Kembali ke MailBox dan klik <b>Release</b> pada email aman tadi.");
                 break;
             case TutorialStep.OpenWebsiteChecker:
-                PlayTypewriter("<b>Adrian Cole:</b>\nMantap! Nah, email kedua punya link mencurigakan. Coba <b>tekan/salin link</b> di dalam email itu, lalu buka <b>Website Checker</b> dan masukkan link-nya ke sana untuk mengecek apakah aman atau palsu!");
+                PlayTypewriter("<b>Adrian Cole:</b>\nMantap! Nah, email kedua punya link mencurigakan. Coba <b>tekan/salin link</b> di dalam email itu, lalu buka <b>Website Checker</b>!");
+                break;
+            case TutorialStep.CheckLinkInWebChecker:
+                PlayTypewriter("<b>Adrian Cole:</b>\nSekarang <b>masukkan link</b> yang tadi ke kolom input di <b>Website Checker</b> lalu tekan tombol <b>Check</b> untuk melihat apakah link-nya aman atau palsu!");
                 break;
             case TutorialStep.OpenRules:
                 PlayTypewriter("<b>Adrian Cole:</b>\nBagus! Sekarang coba buka <b>rules.txt</b> supaya kamu tahu ciri-ciri lengkap email phishing.");
                 break;
             case TutorialStep.ExplainRulesAndMagnifier:
-                PlayTypewriter("<b>Adrian Cole:</b>\nDi sini daftar aturannya. Jangan lupa juga ada <b>Magnifying Glass</b> untuk memperbesar logo atau teks kecil yang mencurigakan. Klik <b>Lanjut</b>.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nDi sini daftar aturannya. Kamu juga punya <b>Magnifying Glass</b> untuk mencocokkan logo atau teks pengirim di email dengan <b>rules.txt</b> agar bisa langsung tahu apakah itu phishing atau bukan—tapi ingat, alat ini <b>cuma bisa dipakai 3 kali sehari</b>! Klik <b>Lanjut</b>.");
                 break;
             case TutorialStep.ExplainPhishSender:
                 PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>pertama</b>! Lihat alamat pengirimnya: <b>admin@b3stcentralbank.net</b>. Pakai angka <b>3</b> dan bukan domain resmi di <b>CompanyDir</b>! Klik <b>Lanjut</b>.");
@@ -293,6 +311,7 @@ public class TutorialManager : MonoBehaviour
         if (mailboxHighlight != null) mailboxHighlight.SetActive(false);
         if (companyDirHighlight != null) companyDirHighlight.SetActive(false);
         if (webCheckerHighlight != null) webCheckerHighlight.SetActive(false);
+        if (webCheckerInputHighlight != null) webCheckerInputHighlight.SetActive(false);
         if (rulesHighlight != null) rulesHighlight.SetActive(false);
         if (releaseBtnHighlight != null) releaseBtnHighlight.SetActive(false);
         if (reportBtnHighlight != null) reportBtnHighlight.SetActive(false);
@@ -310,6 +329,7 @@ public class TutorialManager : MonoBehaviour
         if (mailboxHighlight != null) mailboxHighlight.SetActive(CurrentStep == TutorialStep.OpenMailbox);
         if (companyDirHighlight != null) companyDirHighlight.SetActive(CurrentStep == TutorialStep.InspectCompanyDir);
         if (webCheckerHighlight != null) webCheckerHighlight.SetActive(CurrentStep == TutorialStep.OpenWebsiteChecker);
+        if (webCheckerInputHighlight != null) webCheckerInputHighlight.SetActive(CurrentStep == TutorialStep.CheckLinkInWebChecker);
         if (rulesHighlight != null) rulesHighlight.SetActive(CurrentStep == TutorialStep.OpenRules);
         if (releaseBtnHighlight != null) releaseBtnHighlight.SetActive(CurrentStep == TutorialStep.ReleaseSafeEmail);
         if (reportBtnHighlight != null) reportBtnHighlight.SetActive(CurrentStep == TutorialStep.ReportPhishEmail);

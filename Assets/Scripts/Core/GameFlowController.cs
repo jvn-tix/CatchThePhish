@@ -11,6 +11,7 @@ public class GameFlowController : MonoBehaviour
     public ValidationScorer scorer;
     public NotificationBannerUI notificationBanner;
     public TutorialManager tutorialManager;
+    public MagnifyingGlass magnifyingGlass;
 
     [Header("End of Day UI")]
     public DesktopWindowUI desktopWindowUI;
@@ -101,8 +102,14 @@ public class GameFlowController : MonoBehaviour
         currentDay = Mathf.Clamp(day, 1, maxDays);
         isShiftRunning = false;
 
+        if(desktopWindowUI != null)
+            desktopWindowUI.CloseAllApps();
+
         if (jobReportPanel != null)
             jobReportPanel.SetActive(false);
+
+        if(magnifyingGlass != null)
+            magnifyingGlass.ResetDailyUses();
 
         scorer?.ResetDailyStats();
 

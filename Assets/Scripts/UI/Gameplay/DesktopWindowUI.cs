@@ -71,4 +71,13 @@ public class DesktopWindowUI : MonoBehaviour
             currentWindow.SetActive(false);
         }
     }
+
+    public void CloseAllApps()
+    {
+        foreach (var window in appWindows)
+        {
+            if (window != null)
+                window.SetActive(false);
+        }
+    }
 }

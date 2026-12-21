@@ -45,13 +45,17 @@ public class MagnifyingGlass : MonoBehaviour
 
     public void ResetDailyUses()
     {
+        StopAllCoroutines();
         remainingUses = dailyUsageLimit;
+        lastInspectedMessage = null;
+        lastInspectedRule = null;
         IsInvestigationMode = false;
         ResetSelection();
         UpdateUsesUI();
         UpdateVisualState();
     }
-    
+
+
     private void UpdateVisualState()
     {
         if (investigationOverlay != null)
