@@ -10,13 +10,16 @@ public class TutorialManager : MonoBehaviour
     {
         None,
         WelcomeAtOffice,
-        IntroAtDesktop,         // Lanjut setelah pemain klik PC masuk Desktop
+        IntroAtDesktop,
         OpenMailbox,
         InspectCompanyDir,
         ReleaseSafeEmail,
         OpenWebsiteChecker,
         OpenRules,
         ExplainRulesAndMagnifier,
+        ExplainPhishSender,     // Red Flag 1: Alamat pengirim palsu
+        ExplainPhishSubject,    // Red Flag 2: Kata [URGENT]
+        ExplainPhishLink,       // Red Flag 3: Link mencurigakan .xyz
         ReportPhishEmail,
         Completed
     }
@@ -24,15 +27,12 @@ public class TutorialManager : MonoBehaviour
     [Header("References")]
     public DayClockManager clockManager;
     public InboxCoordinator inboxCoordinator;
-    public MessageData safeExampleEmail;    // Email latihan yang AMAN
-    public MessageData phishExampleEmail;   // Email latihan yang PHISHING
+    public MessageData safeExampleEmail;
+    public MessageData phishExampleEmail;
 
-    [Header("UI Panels")]
-    public GameObject officeDialogPanel;      // Dialog Adrian saat di Office
-    public TextMeshProUGUI officeDialogText;  // Teks di dalam panel Office
-
-    public GameObject adrianPopupPanel;       // Pop-up Adrian saat di Desktop
-    public TextMeshProUGUI adrianText;        // Teks di dalam pop-up Desktop
+    [Header("Single Unified Dialog UI")]
+    public GameObject dialogPanel;          // Satu panel untuk Office & Desktop
+    public TextMeshProUGUI dialogText;      // Satu teks untuk semua dialog Adrian
     public Button nextButton;
 
     [Header("Tutorial Highlights")]
@@ -44,13 +44,18 @@ public class TutorialManager : MonoBehaviour
     public GameObject releaseBtnHighlight;
     public GameObject reportBtnHighlight;
 
+    [Header("Phishing Red Flag Highlights")]
+    public GameObject phishSenderHighlight;
+    public GameObject phishSubjectHighlight;
+    public GameObject phishLinkHighlight;
+
     [Header("Highlight Timing")]
-    public float highlightDelay = 0.25f;      // Jeda singkat SETELAH teks selesai diketik
+    public float highlightDelay = 0.25f;
     private Coroutine highlightCoroutine;
 
     [Header("Animation Settings")]
-    public float panelAnimDuration = 0.35f;   // Durasi animasi muncul panel (DOTween)
-    public float charsPerSecond = 45f;        // Kecepatan ketik teks (huruf per detik)
+    public float panelAnimDuration = 0.35f;
+    public float charsPerSecond = 45f;
     private Coroutine typewriterCoroutine;
 
     public TutorialStep CurrentStep { get; private set; } = TutorialStep.None;
@@ -58,34 +63,31 @@ public class TutorialManager : MonoBehaviour
 
     private void Awake()
     {
-        if (officeDialogPanel != null) officeDialogPanel.SetActive(false);
-        if (adrianPopupPanel != null) adrianPopupPanel.SetActive(false);
+        if (dialogPanel != null) dialogPanel.SetActive(false);
         if (nextButton != null) nextButton.onClick.AddListener(OnNextClicked);
         HideAllHighlights();
     }
 
-    // Dipanggil saat game mulai di Office (dari GameFlowController.Start() jika Day 1)
     public void StartDay1Tutorial()
     {
         CurrentStep = TutorialStep.WelcomeAtOffice;
-        if (adrianPopupPanel != null) adrianPopupPanel.SetActive(false);
         if (nextButton != null) nextButton.gameObject.SetActive(false);
 
-        ShowPanelWithTween(officeDialogPanel);
+        ShowPanelWithTween(dialogPanel);
 
         if (clockManager != null) clockManager.PauseClock();
         UpdateUI();
     }
 
-    // Dipanggil dari DesktopWindowUI.OpenDesktopFromOffice()
     public void NotifyDesktopOpened()
     {
         if (CurrentStep == TutorialStep.WelcomeAtOffice)
         {
             CurrentStep = TutorialStep.IntroAtDesktop;
 
-            if (officeDialogPanel != null) officeDialogPanel.SetActive(false);
-            ShowPanelWithTween(adrianPopupPanel);
+            if (dialogPanel != null && !dialogPanel.activeSelf)
+                ShowPanelWithTween(dialogPanel);
+
             if (nextButton != null) nextButton.gameObject.SetActive(true);
 
             if (inboxCoordinator != null)
@@ -107,6 +109,18 @@ public class TutorialManager : MonoBehaviour
                 if (nextButton != null) nextButton.gameObject.SetActive(false);
                 break;
             case TutorialStep.ExplainRulesAndMagnifier:
+                CurrentStep = TutorialStep.ExplainPhishSender;
+                if (nextButton != null) nextButton.gameObject.SetActive(true);
+                break;
+            case TutorialStep.ExplainPhishSender:
+                CurrentStep = TutorialStep.ExplainPhishSubject;
+                if (nextButton != null) nextButton.gameObject.SetActive(true);
+                break;
+            case TutorialStep.ExplainPhishSubject:
+                CurrentStep = TutorialStep.ExplainPhishLink;
+                if (nextButton != null) nextButton.gameObject.SetActive(true);
+                break;
+            case TutorialStep.ExplainPhishLink:
                 CurrentStep = TutorialStep.ReportPhishEmail;
                 if (nextButton != null) nextButton.gameObject.SetActive(false);
                 break;
@@ -117,7 +131,6 @@ public class TutorialManager : MonoBehaviour
         UpdateUI();
     }
 
-    // Dipanggil dari DesktopWindowUI.OpenApp(targetWindow)
     public void NotifyAppOpened(string appWindowName)
     {
         if (!IsTutorialActive) return;
@@ -145,18 +158,15 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
-    // Dipanggil dari InboxCoordinator saat pemain menekan Release / Report
     public void NotifyDecisionMade(bool choseReport)
     {
         if (!IsTutorialActive) return;
 
-        // Jika pemain menekan Release pada email aman
         if (CurrentStep == TutorialStep.ReleaseSafeEmail && !choseReport)
         {
             CurrentStep = TutorialStep.OpenWebsiteChecker;
             UpdateUI();
         }
-        // Jika pemain menekan Report pada email phishing
         else if (CurrentStep == TutorialStep.ReportPhishEmail && choseReport)
         {
             CurrentStep = TutorialStep.Completed;
@@ -172,7 +182,6 @@ public class TutorialManager : MonoBehaviour
 
     private void UpdateUI()
     {
-        // Matikan highlight lama saat berpindah step
         if (highlightCoroutine != null)
             StopCoroutine(highlightCoroutine);
         HideAllHighlights();
@@ -180,34 +189,43 @@ public class TutorialManager : MonoBehaviour
         switch (CurrentStep)
         {
             case TutorialStep.WelcomeAtOffice:
-                PlayTypewriter(officeDialogText, "<b>Adrian Cole:</b>\nSelamat datang di hari pertamamu! Aku Adrian, Lead IT di sini. Silakan klik <b>komputer di mejamu</b> untuk membuka Desktop dan mulai orientasi.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nSelamat datang di hari pertamamu! Aku Adrian, Lead IT di sini. Silakan klik <b>komputer di mejamu</b> untuk membuka Desktop dan mulai orientasi.");
                 break;
             case TutorialStep.IntroAtDesktop:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nNah, sudah masuk Desktop! Sebelum mulai shift, aku kenalin dulu semua alat kerjamu. Klik <b>Lanjut</b> ya.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nNah, sudah masuk Desktop! Sebelum mulai shift, aku kenalin dulu semua alat kerjamu. Klik <b>Lanjut</b> ya.");
                 break;
             case TutorialStep.OpenMailbox:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nPertama, buka ikon <b>MailBox</b>. Aku sudah kirim 2 email contoh (1 aman, 1 palsu) buat latihan.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nPertama, buka ikon <b>MailBox</b>. Aku sudah kirim 2 email contoh (1 aman, 1 palsu) buat latihan.");
                 break;
             case TutorialStep.InspectCompanyDir:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nLihat email pertama. Untuk memastikan logo & domain pengirimnya asli, coba buka <b>CompanyDir</b>.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nLihat email pertama. Untuk memastikan logo & domain pengirimnya asli, coba buka <b>CompanyDir</b>.");
                 break;
             case TutorialStep.ReleaseSafeEmail:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nDi <b>CompanyDir</b> tertulis logo dan domain resminya cocok! Kembali ke MailBox dan klik <b>Release</b> pada email aman tadi.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nDi <b>CompanyDir</b> tertulis logo dan domain resminya cocok! Kembali ke MailBox dan klik <b>Release</b> pada email aman tadi.");
                 break;
             case TutorialStep.OpenWebsiteChecker:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nMantap! Nah, email kedua punya link mencurigakan. Buka <b>Website Checker</b> untuk mengecek link tersebut.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nMantap! Nah, email kedua punya link mencurigakan. Coba <b>tekan/salin link</b> di dalam email itu, lalu buka <b>Website Checker</b> dan masukkan link-nya ke sana untuk mengecek apakah aman atau palsu!");
                 break;
             case TutorialStep.OpenRules:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nBagus! Sekarang coba buka <b>rules.txt</b> supaya kamu tahu ciri-ciri lengkap email phishing.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nBagus! Sekarang coba buka <b>rules.txt</b> supaya kamu tahu ciri-ciri lengkap email phishing.");
                 break;
             case TutorialStep.ExplainRulesAndMagnifier:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nDi sini daftar aturannya. Jangan lupa juga ada <b>Magnifying Glass</b> untuk memperbesar logo atau teks kecil yang mencurigakan. Klik <b>Lanjut</b>.");
+                PlayTypewriter("<b>Adrian Cole:</b>\nDi sini daftar aturannya. Jangan lupa juga ada <b>Magnifying Glass</b> untuk memperbesar logo atau teks kecil yang mencurigakan. Klik <b>Lanjut</b>.");
+                break;
+            case TutorialStep.ExplainPhishSender:
+                PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>pertama</b>! Lihat alamat pengirimnya: <b>admin@b3stcentralbank.net</b>. Pakai angka <b>3</b> dan bukan domain resmi di <b>CompanyDir</b>! Klik <b>Lanjut</b>.");
+                break;
+            case TutorialStep.ExplainPhishSubject:
+                PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>kedua</b>! Perhatikan judulnya ada kata <b>[URGENT]</b>. Email phishing sering memakai nada mendesak biar kamu panik dan tidak teliti. Klik <b>Lanjut</b>.");
+                break;
+            case TutorialStep.ExplainPhishLink:
+                PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>ketiga</b>! Link di bawah mengarah ke <b>bestcentralbank-verifikasi.xyz</b>—domain mencurigakan dan gagal di <b>Website Checker</b>. Klik <b>Lanjut</b>.");
                 break;
             case TutorialStep.ReportPhishEmail:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nSekarang kembali ke MailBox dan klik <b>Report</b> pada email palsu tadi!");
+                PlayTypewriter("<b>Adrian Cole:</b>\nSekarang kembali ke MailBox dan klik <b>Report</b> pada email palsu tadi!");
                 break;
             case TutorialStep.Completed:
-                PlayTypewriter(adrianText, "<b>Adrian Cole:</b>\nKeren, kamu sudah siap! Sekarang kerjaan sebenarnya dan story hari pertama dimulai. Semoga sukses!");
+                PlayTypewriter("<b>Adrian Cole:</b>\nKeren, kamu sudah siap! Sekarang kerjaan sebenarnya dan story hari pertama dimulai. Semoga sukses!");
                 break;
         }
     }
@@ -231,19 +249,18 @@ public class TutorialManager : MonoBehaviour
         panel.transform.DOScale(Vector3.one, dur).SetEase(Ease.OutBack).SetUpdate(true);
     }
 
-    private void PlayTypewriter(TextMeshProUGUI targetText, string fullText)
+    private void PlayTypewriter(string fullText)
     {
-        if (targetText == null) return;
+        if (dialogText == null) return;
 
         if (typewriterCoroutine != null)
             StopCoroutine(typewriterCoroutine);
 
-        typewriterCoroutine = StartCoroutine(TypewriterRoutine(targetText, fullText));
+        typewriterCoroutine = StartCoroutine(TypewriterRoutine(dialogText, fullText));
     }
 
     private IEnumerator TypewriterRoutine(TextMeshProUGUI targetText, string fullText)
     {
-        // Tunggu 1 frame supaya panel dan TMP selesai inisialisasi
         yield return null;
 
         targetText.text = fullText;
@@ -266,7 +283,6 @@ public class TutorialManager : MonoBehaviour
 
         targetText.maxVisibleCharacters = totalChars;
 
-        // Setelah teks selesai diketik, baru nyalakan highlight
         if (IsTutorialActive)
             highlightCoroutine = StartCoroutine(ShowHighlightAfterDelay());
     }
@@ -280,6 +296,10 @@ public class TutorialManager : MonoBehaviour
         if (rulesHighlight != null) rulesHighlight.SetActive(false);
         if (releaseBtnHighlight != null) releaseBtnHighlight.SetActive(false);
         if (reportBtnHighlight != null) reportBtnHighlight.SetActive(false);
+
+        if (phishSenderHighlight != null) phishSenderHighlight.SetActive(false);
+        if (phishSubjectHighlight != null) phishSubjectHighlight.SetActive(false);
+        if (phishLinkHighlight != null) phishLinkHighlight.SetActive(false);
     }
 
     private IEnumerator ShowHighlightAfterDelay()
@@ -293,6 +313,14 @@ public class TutorialManager : MonoBehaviour
         if (rulesHighlight != null) rulesHighlight.SetActive(CurrentStep == TutorialStep.OpenRules);
         if (releaseBtnHighlight != null) releaseBtnHighlight.SetActive(CurrentStep == TutorialStep.ReleaseSafeEmail);
         if (reportBtnHighlight != null) reportBtnHighlight.SetActive(CurrentStep == TutorialStep.ReportPhishEmail);
+
+        if (phishSenderHighlight != null) phishSenderHighlight.SetActive(CurrentStep == TutorialStep.ExplainPhishSender);
+        if (phishSubjectHighlight != null) phishSubjectHighlight.SetActive(CurrentStep == TutorialStep.ExplainPhishSubject);
+        if (phishLinkHighlight != null)
+            phishLinkHighlight.SetActive(
+                CurrentStep == TutorialStep.ExplainPhishLink ||
+                CurrentStep == TutorialStep.OpenWebsiteChecker
+            );
     }
 
     private void FinishTutorialAndStartWork()
@@ -305,17 +333,16 @@ public class TutorialManager : MonoBehaviour
 
         HideAllHighlights();
 
-        if (adrianPopupPanel != null)
+        if (dialogPanel != null)
         {
-            CanvasGroup cg = adrianPopupPanel.GetComponent<CanvasGroup>();
+            CanvasGroup cg = dialogPanel.GetComponent<CanvasGroup>();
             if (cg != null)
-            {
                 cg.DOFade(0f, 0.2f).SetUpdate(true);
-            }
-            adrianPopupPanel.transform.DOScale(Vector3.one * 0.85f, 0.2f)
+
+            dialogPanel.transform.DOScale(Vector3.one * 0.85f, 0.2f)
                 .SetEase(Ease.InBack)
                 .SetUpdate(true)
-                .OnComplete(() => adrianPopupPanel.SetActive(false));
+                .OnComplete(() => dialogPanel.SetActive(false));
         }
 
         if (clockManager != null) clockManager.ResumeClock();

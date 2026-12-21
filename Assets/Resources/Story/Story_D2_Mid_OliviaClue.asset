@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c2ddae6d0c843d4286ab314518af12e, type: 3}
+  m_Name: Story_D2_Mid_OliviaClue
+  m_EditorClassIdentifier: Assembly-CSharp::StoryData
+  storyId: STORY_D2_MID
+  dayNumber: 2
+  triggerPhase: 1
+  speakerName: Unknown Sender
+  title: Look at the Access Records
+  bodyText: Sadar nggak beberapa email pakai dokumen rahasia yang belum pernah dipublikasikan?
+    Itu bukan kebetulan. Berhenti lihat emailnya cek access records. Ada yang menyalahgunakan
+    hak aksesnya.

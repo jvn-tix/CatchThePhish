@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85bb96a4c53b7e04bbe0a7c080d50e0b, type: 3}
+  m_Name: Story_D3_Mid_AdrianPhish
+  m_EditorClassIdentifier: Assembly-CSharp::MessageData
+  messageId: STORY_D3_FINAL_PHISH
+  channel: 0
+  company: {fileID: 11400000, guid: a1a48b49cc3f3f94e828da4786f5e158, type: 2}
+  tag: 1
+  minDay: 3
+  maxDay: 3
+  senderDisplayName: Adrian Cole (IT Admin)
+  senderAddressOrNumber: adrian.it@nex0ra-verify.net
+  subject: '[URGENT] Emergency Security Verification'
+  bodyText: Darurat! Ada celah keamanan di akses internal. Segera setujui dan teruskan
+    permintaan verifikasi di bawah ini sekarang juga supaya akunmu nggak terkunci!
+  displayedLinkText: http://nex0ra-access-check.xyz/approve
+  isPhishing: 1
+  redFlags: 010000000300000004000000
+  isScriptedStoryMessage: 1

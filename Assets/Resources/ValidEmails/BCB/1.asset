@@ -17,7 +17,7 @@ MonoBehaviour:
   company: {fileID: 11400000, guid: ba4827acaacec0d4f9df2dfffadbab73, type: 2}
   tag: 0
   minDay: 1
-  maxDay: 5
+  maxDay: 3
   senderDisplayName: Best Central Bank
   senderAddressOrNumber: no-reply@bestcentralbank.example
   subject: E-statement November 2026 Anda sudah tersedia

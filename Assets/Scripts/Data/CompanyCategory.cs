@@ -11,6 +11,7 @@ public enum CompanyCategory
     Telecom,
     Utilities,
     Government,
+    Internal,
     Employee
 }
 

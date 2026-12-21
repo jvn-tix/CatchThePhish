@@ -8,7 +8,7 @@ public class InboxMessageGenerator : MonoBehaviour
 
     [Header("Probabilitas Phishing per Hari (0.5 = 50/50)")]
     [Range(0f, 1f)]
-    public float[] phishingProbabilityByDay = { 1f, 1f, 1f, 1f, 1f };
+    public float[] phishingProbabilityByDay = { 0.4f, 0.55f, 0.7f};
 
     [Header("Data Pemain untuk Placeholder")]
     public string playerFullName = "Nexora";

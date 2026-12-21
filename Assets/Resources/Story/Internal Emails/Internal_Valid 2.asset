@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85bb96a4c53b7e04bbe0a7c080d50e0b, type: 3}
+  m_Name: Internal_Valid 2
+  m_EditorClassIdentifier: Assembly-CSharp::MessageData
+  messageId: NEXORA_VALID_FIN_01
+  channel: 0
+  company: {fileID: 11400000, guid: a1a48b49cc3f3f94e828da4786f5e158, type: 2}
+  tag: 4
+  minDay: 2
+  maxDay: 3
+  senderDisplayName: NEXORA Finance
+  senderAddressOrNumber: finance@nexora.example
+  subject: Jadwal penutupan laporan keuangan kuartal IV
+  bodyText: "Halo {PlayerFullName},\r\n\r\nSebagai pengingat, batas akhir pengajuan
+    reimburse dan laporan keuangan internal untuk kuartal ini adalah Jumat, 25 Desember
+    2026 pukul 17.00 WIB.\r\n\r\nTim Finance tidak pernah meminta dokumen keuangan
+    dikirimkan melalui email eksternal atau tautan di luar domain resmi nexora.example.\r\n\r\nTerima
+    kasih atas kerja samanya.\r\nMarcus Lee \u2014 Finance Officer"
+  displayedLinkText: 
+  isPhishing: 0
+  redFlags: 
+  isScriptedStoryMessage: 0

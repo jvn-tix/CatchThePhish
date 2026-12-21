@@ -26,8 +26,8 @@ public class MessageData : ScriptableObject
     public CompanyEntry company;
     public EmailTag tag;
 
-    [Range(1, 5)] public int minDay = 1;
-    [Range(1, 5)] public int maxDay = 5;
+    [Range(1, 3)] public int minDay = 1;
+    [Range(1, 3)] public int maxDay = 3;
 
     [Header("Header & Sender")]
     public string senderDisplayName;

@@ -9,23 +9,23 @@ public class GameFlowController : MonoBehaviour
     public DayClockManager clockManager;
     public InboxCoordinator inboxCoordinator;
     public ValidationScorer scorer;
-    public EconomyAndExpensesManager economyManager;
     public NotificationBannerUI notificationBanner;
     public TutorialManager tutorialManager;
 
     [Header("End of Day UI")]
+    public DesktopWindowUI desktopWindowUI;
     public GameObject jobReportPanel;
+    public DayTransitionUI dayTransition;
 
     [Header("Day Progression")]
     public int currentDay = 1;
-    public int maxDays = 5;
+    public int maxDays = 3;
     [Range(0f, 1f)] public float requiredEndingAccuracy = 0.7f;
 
     private bool caughtAdrianFinalTrap = false;
-    private bool hasStartedFirstDay = false;
+    private bool isShiftRunning = false;
 
     public event Action<int> OnDayStarted;
-    public event Action<string> OnGameOver;
     public event Action<string> OnEndingReached;
 
     private void Awake()
@@ -40,52 +40,53 @@ public class GameFlowController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (economyManager != null)
-            economyManager.OnTwoConsecutiveUnpaidDays += HandleFiredByExpenses;
-
         if (clockManager != null)
             clockManager.OnWorkdayEnded += HandleWorkdayEnded;
     }
 
     private void OnDisable()
     {
-        if (economyManager != null)
-            economyManager.OnTwoConsecutiveUnpaidDays -= HandleFiredByExpenses;
-
         if (clockManager != null)
             clockManager.OnWorkdayEnded -= HandleWorkdayEnded;
     }
 
     private void Start()
     {
-        if (currentDay == 1 && tutorialManager != null)
+        if (currentDay == 1)
         {
-            tutorialManager.StartDay1Tutorial();
+            if (dayTransition != null)
+            {
+                dayTransition.PlayTransition(
+                    1,
+                    onScreenBlack: () =>
+                    {
+                        if (desktopWindowUI != null)
+                            desktopWindowUI.ReturnToOffice();
+                        StartDay(1);
+                    },
+                    onComplete: () =>
+                    {
+                        if (tutorialManager != null)
+                            tutorialManager.StartDay1Tutorial();
+                    }
+                );
+            }
+            else
+            {
+                StartDay(1);
+                if (tutorialManager != null)
+                    tutorialManager.StartDay1Tutorial();
+            }
         }
     }
 
-
+    // Dipanggil oleh DesktopWindowUI.OpenDesktopFromOffice()
     public void StartFromDesktop()
     {
-        if (hasStartedFirstDay) return;
-        hasStartedFirstDay = true;
+        if (isShiftRunning) return;
+        isShiftRunning = true;
 
-        StartDay(1);
-    }
-
-    // Dipanggil oleh InboxCoordinator.StartWorkday(day)
-    public void StartDay(int day)
-    {
-        currentDay = Mathf.Clamp(day, 1, maxDays);
-        if (jobReportPanel != null) jobReportPanel.SetActive(false);
-
-        scorer?.ResetDailyStats();
-        economyManager?.ResetDailyModifiers();
-
-        if (inboxCoordinator != null)
-            inboxCoordinator.PrepareNewDay(currentDay);
-
-        if (tutorialManager != null && tutorialManager.IsTutorialActive)
+        if (currentDay == 1 && tutorialManager != null && tutorialManager.IsTutorialActive)
         {
             clockManager?.PauseClock();
         }
@@ -93,22 +94,39 @@ public class GameFlowController : MonoBehaviour
         {
             clockManager?.StartClock();
         }
+    }
+
+    public void StartDay(int day)
+    {
+        currentDay = Mathf.Clamp(day, 1, maxDays);
+        isShiftRunning = false;
+
+        if (jobReportPanel != null)
+            jobReportPanel.SetActive(false);
+
+        scorer?.ResetDailyStats();
+
+        if (inboxCoordinator != null)
+            inboxCoordinator.PrepareNewDay(currentDay);
+
+        clockManager?.PauseClock();
 
         OnDayStarted?.Invoke(currentDay);
     }
 
     public void SubmitMessageDecision(MessageInstance message, bool choseReport)
     {
-        if (scorer == null || economyManager == null) return;
+        if (scorer == null) return;
         if (tutorialManager != null && tutorialManager.IsTutorialActive) return;
 
         bool isCorrect = scorer.Evaluate(message, choseReport);
-        economyManager.RecordDecisionOutcome(isCorrect);
 
-        if(!isCorrect && notificationBanner != null)
+        if (!isCorrect && notificationBanner != null)
         {
-            string reason = message.isPhishing ? "Anda gagal melaporkan email phishing." : "Anda melaporkan email yang sah sebagai phishing.";
-            
+            string reason = message.isPhishing
+                ? "Anda gagal melaporkan email phishing."
+                : "Anda melaporkan email yang sah sebagai phishing.";
+
             Color errorRed = new Color(0.82f, 0.2f, 0.2f, 0.95f);
             notificationBanner.ShowNotification(reason, errorRed);
         }
@@ -124,6 +142,9 @@ public class GameFlowController : MonoBehaviour
 
     private void HandleWorkdayEnded()
     {
+        if (desktopWindowUI != null)
+            desktopWindowUI.ReturnToOffice();
+
         if (jobReportPanel != null)
             jobReportPanel.SetActive(true);
         else
@@ -132,33 +153,43 @@ public class GameFlowController : MonoBehaviour
 
     public void CompleteDayAndGoNext()
     {
-        economyManager?.ReceivePaycheck();
+        if (jobReportPanel != null)
+            jobReportPanel.SetActive(false);
 
         if (currentDay >= maxDays)
         {
             float acc = scorer != null ? scorer.AccuracyRatio : 1f;
-            bool survivedExpenses = economyManager == null || economyManager.consecutiveUnpaidDays < 2;
 
-            if (acc >= requiredEndingAccuracy && survivedExpenses && caughtAdrianFinalTrap)
+            if (acc >= requiredEndingAccuracy && caughtAdrianFinalTrap)
                 OnEndingReached?.Invoke("Cybersecurity Hero: You exposed Adrian Cole's insider breach and protected NEXORA.");
             else
                 OnEndingReached?.Invoke("Data Breach: Too many phishing threats bypassed security.");
             return;
         }
 
-        StartDay(currentDay + 1);
-    }
+        int nextDay = currentDay + 1;
 
-    private void HandleFiredByExpenses()
-    {
-        clockManager?.StopClock();
-        OnGameOver?.Invoke("You're Fired: Failed to pay living expenses for two consecutive days.");
+        if (dayTransition != null)
+        {
+            dayTransition.PlayTransition(
+                nextDay,
+                onScreenBlack: () =>
+                {
+                    if (desktopWindowUI != null)
+                        desktopWindowUI.ReturnToOffice();
+                    StartDay(nextDay);
+                }
+            );
+        }
+        else
+        {
+            StartDay(nextDay);
+        }
     }
 
     public void RestartGame()
     {
         caughtAdrianFinalTrap = false;
-        economyManager?.ResetEconomyForNewRun();
 
         if (inboxCoordinator != null)
             inboxCoordinator.StartWorkday(1);

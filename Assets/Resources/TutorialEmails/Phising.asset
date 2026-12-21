@@ -23,7 +23,7 @@ MonoBehaviour:
   subject: '[URGENT] Rekening Gaji NEXORA Anda Ditangguhkan!'
   bodyText: 'PERINGATAN KEAMANAN!
 
-    
+
 
     Sistem kami mendeteksi kegagalan verifikasi
     pada rekening Best Central Bank Anda yang terdaftar untuk gaji karyawan NEXORA.
@@ -32,14 +32,14 @@ MonoBehaviour:
     keamanan dana, rekening Anda akan DIBEKUKAN dalam waktu 1 JAM jika Anda tidak
     segera memperbarui data dan password.
 
-    
 
-    Segera klik atau salin tautan
-    di bawah ini untuk verifikasi akun Anda:
+
+    Segera klik atau salin tautan di
+    bawah ini untuk verifikasi akun Anda:
 
     http://bestcentralbank-verifikasi.xyz/login
 
-    
+
 
     Jangan
     abaikan pesan ini!
