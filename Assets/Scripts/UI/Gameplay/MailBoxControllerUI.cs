@@ -86,6 +86,7 @@ public class MailBoxControllerUI : MonoBehaviour
                     {
                         notificationUI.ShowNotification("Ikuti instruksi tutorial");
                     }
+                    return;
                 }
             }
             else if (tutorial.CurrentStep == TutorialManager.TutorialStep.ReportPhishEmail)
@@ -145,7 +146,7 @@ public class MailBoxControllerUI : MonoBehaviour
         if (senderText != null) senderText.text = $"{msg.senderDisplayName} <{msg.senderAddressOrNumber}>";
         if (subjectText != null) subjectText.text = string.IsNullOrEmpty(msg.subject) ? "(No Subject)" : msg.subject;
         if (bodyText != null) bodyText.text = msg.bodyText;
-        if (copyableLink != null) copyableLink.SetLinkData($"Link Attached: {msg.displayedLinkText}");
+        if (copyableLink != null) copyableLink.SetLinkData(msg.displayedLinkText);
         
         bool interactable = !msg.isProcessed;
         if (reportButton != null) reportButton.interactable = interactable;

@@ -161,7 +161,6 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
-    // [BARU] Panggil fungsi ini dari script WebsiteChecker saat pemain menekan tombol Check/Scan link
     public void NotifyLinkChecked()
     {
         if (!IsTutorialActive) return;
@@ -219,7 +218,7 @@ public class TutorialManager : MonoBehaviour
                 PlayTypewriter("<b>Adrian Cole:</b>\nDi <b>Company Directory</b> tertulis logo dan domain resminya cocok! Kembali ke MailBox dan klik <b>Release</b> pada email aman tadi.");
                 break;
             case TutorialStep.OpenWebsiteChecker:
-                PlayTypewriter("<b>Adrian Cole:</b>\nCoba <b>salin link</b> mencurigakan tadi, lalu buka <b>Website Checker</b>!");
+                PlayTypewriter("<b>Adrian Cole:</b>\nCoba tekan link attached untuk <b>menyalin link</b> mencurigakan tadi, lalu buka <b>Website Checker</b>!");
                 break;
             case TutorialStep.CheckLinkInWebChecker:
                 PlayTypewriter("<b>Adrian Cole:</b>\nSekarang <b>masukkan link</b> yang tadi ke kolom input dengan ctrl+v di <b>Website Checker</b> lalu tekan tombol <b>Check</b> untuk melihat apakah link-nya aman atau palsu!");
@@ -240,7 +239,7 @@ public class TutorialManager : MonoBehaviour
                 PlayTypewriter("<b>Adrian Cole:</b>\nRed flag <b>ketiga</b>! Link di bawah mengarah ke <b>bestcentralbank-verifikasi.xyz</b>—kelihatan mencurigakan banget! Ayo kita buktikan. Klik <b>Lanjut</b>.");
                 break;
             case TutorialStep.ReportPhishEmail:
-                PlayTypewriter("<b>Adrian Cole:</b>\nNahkan, linknya palus, sekarang kembali ke MailBox dan klik <b>Report</b> pada email palsu tadi!");
+                PlayTypewriter("<b>Adrian Cole:</b>\nNahkan, linknya palsu, sekarang kembali ke MailBox dan klik <b>Report</b> pada email palsu tadi!");
                 break;
             case TutorialStep.Completed:
                 PlayTypewriter("<b>Adrian Cole:</b>\nKeren, kamu sudah siap! Sekarang kerjaan sebenarnya dan story hari pertama dimulai. Semoga sukses!");

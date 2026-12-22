@@ -5,9 +5,9 @@ public class DayClockManager : MonoBehaviour
 {
     [Header("Clock Settings (07:00 = 420, 19:00 = 1140)")]
     public float realSecondsPerInGameHour = 15f;
-    private float currentMinutes = 420f;
-    private const float StartMinutes = 420f;
-    private const float EndMinutes = 1140f;
+    private float currentMinutes = 480f;
+    private const float StartMinutes = 480f;
+    private const float EndMinutes = 1020f;
 
     public bool IsRunning { get; private set; }
     public float CurrentMinutes => currentMinutes;

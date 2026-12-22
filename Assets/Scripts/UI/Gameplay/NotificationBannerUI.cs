@@ -6,52 +6,34 @@ using UnityEngine.UI;
 
 public class NotificationBannerUI : MonoBehaviour
 {
-    public GameObject bannerRoot;
-    public TextMeshProUGUI messageText;
-    public Image backgroundImage;
+    [Header("Template & Container")]
+    public GameObject bannerRoot;       // Dijadikan prefab/template (otomatis di-disable saat Awake)
+    public Transform stackContainer;    // Parent ber-VerticalLayoutGroup (kosongkan jika sama dengan parent bannerRoot)
     public Color defaultColor = new Color(0.18f, 0.22f, 0.28f, 0.95f);
+
+    [Header("Stack Settings")]
+    public int maxVisibleNotifications = 4;
+    public bool newestOnTop = true;     // true = notif terbaru di atas, yang lama turun ke bawah
 
     [Header("Timing & Animation")]
     public float showSeconds = 3f;
     public float animDuration = 0.25f;
-    public float delayBetweenNotifications = 0.15f; // Jeda tipis antar notif agar transisi terasa rapi
-    public Vector2 slideOffset = new Vector2(0f, 80f);
+    public Vector2 slideOffset = new Vector2(80f, 0f); // Geser tipis dari kanan (seperti toast Windows)
 
-    private struct NotificationRequest
-    {
-        public string text;
-        public Color bgColor;
-
-        public NotificationRequest(string text, Color bgColor)
-        {
-            this.text = text;
-            this.bgColor = bgColor;
-        }
-    }
-
-    private readonly Queue<NotificationRequest> notificationQueue = new Queue<NotificationRequest>();
-    private CanvasGroup canvasGroup;
-    private RectTransform bannerRect;
-    private Vector2 targetAnchoredPos;
-    private Coroutine queueCoroutine;
+    private readonly List<GameObject> activeBanners = new List<GameObject>();
 
     private void Awake()
     {
         if (bannerRoot == null) return;
 
-        if (backgroundImage == null)
-            backgroundImage = bannerRoot.GetComponent<Image>();
+        if (stackContainer == null)
+            stackContainer = bannerRoot.transform.parent;
 
-        if (backgroundImage != null)
-            defaultColor = backgroundImage.color;
+        Image templateImg = bannerRoot.GetComponent<Image>();
+        if (templateImg != null)
+            defaultColor = templateImg.color;
 
-        canvasGroup = bannerRoot.GetComponent<CanvasGroup>();
-        if (canvasGroup == null)
-            canvasGroup = bannerRoot.AddComponent<CanvasGroup>();
-
-        bannerRect = bannerRoot.GetComponent<RectTransform>();
-        targetAnchoredPos = bannerRect.anchoredPosition;
-
+        // Sembunyikan template asli agar tidak ikut tampil di layar
         bannerRoot.SetActive(false);
     }
 
@@ -62,98 +44,106 @@ public class NotificationBannerUI : MonoBehaviour
 
     public void ShowNotification(string text, Color bgColor)
     {
-        if (bannerRoot == null || messageText == null) return;
+        if (bannerRoot == null || stackContainer == null) return;
 
-        // Masukkan ke antrean
-        notificationQueue.Enqueue(new NotificationRequest(text, bgColor));
-
-        // Jalankan pemroses antrean hanya jika sedang tidak berjalan
-        if (queueCoroutine == null)
+        // Jika stack penuh, hapus notif paling lama
+        if (activeBanners.Count >= maxVisibleNotifications)
         {
-            queueCoroutine = StartCoroutine(ProcessQueueRoutine());
-        }
-    }
+            GameObject oldest = newestOnTop
+                ? activeBanners[activeBanners.Count - 1]
+                : activeBanners[0];
 
-    private IEnumerator ProcessQueueRoutine()
-    {
-        while (notificationQueue.Count > 0)
-        {
-            NotificationRequest current = notificationQueue.Dequeue();
-
-            messageText.text = current.text;
-            if (backgroundImage != null)
-                backgroundImage.color = current.bgColor;
-
-            yield return PlaySingleBannerRoutine();
-
-            // Jeda sebentar jika masih ada notif berikutnya di antrean
-            if (notificationQueue.Count > 0 && delayBetweenNotifications > 0f)
-            {
-                yield return new WaitForSeconds(delayBetweenNotifications);
-            }
+            activeBanners.Remove(oldest);
+            if (oldest != null) Destroy(oldest);
         }
 
-        queueCoroutine = null;
+        // Buat clone baru dari template
+        GameObject item = Instantiate(bannerRoot, stackContainer);
+        item.SetActive(true);
+
+        if (newestOnTop)
+        {
+            item.transform.SetAsFirstSibling();
+            activeBanners.Insert(0, item);
+        }
+        else
+        {
+            item.transform.SetAsLastSibling();
+            activeBanners.Add(item);
+        }
+
+        // Isi teks & warna background
+        TextMeshProUGUI msgText = item.GetComponentInChildren<TextMeshProUGUI>(true);
+        if (msgText != null)
+            msgText.text = text;
+
+        Image bgImg = item.GetComponent<Image>();
+        if (bgImg != null)
+            bgImg.color = bgColor;
+
+        CanvasGroup cg = item.GetComponent<CanvasGroup>();
+        if (cg == null)
+            cg = item.AddComponent<CanvasGroup>();
+
+        StartCoroutine(AnimateBannerRoutine(item, cg));
     }
 
-    private IEnumerator PlaySingleBannerRoutine()
+    private IEnumerator AnimateBannerRoutine(GameObject item, CanvasGroup cg)
     {
-        bannerRoot.SetActive(true);
+        RectTransform rect = item.GetComponent<RectTransform>();
+        Vector2 basePos = rect != null ? rect.anchoredPosition : Vector2.zero;
 
-        Vector2 startPos = targetAnchoredPos + slideOffset;
-        Vector2 endPos = targetAnchoredPos;
-
-        // 1. Slide + Fade In
+        // 1. Fade In (+ slide tipis kalau tidak sedang dikunci Layout Group)
         float elapsed = 0f;
         while (elapsed < animDuration)
         {
+            if (item == null) yield break;
+
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / animDuration);
             float ease = 1f - Mathf.Pow(1f - t, 3f);
 
-            canvasGroup.alpha = ease;
-            bannerRect.anchoredPosition = Vector2.LerpUnclamped(startPos, endPos, ease);
+            cg.alpha = ease;
+            if (rect != null && slideOffset != Vector2.zero)
+                rect.anchoredPosition = basePos + slideOffset * (1f - ease);
+
             yield return null;
         }
 
-        canvasGroup.alpha = 1f;
-        bannerRect.anchoredPosition = endPos;
+        if (item == null) yield break;
+        cg.alpha = 1f;
 
         // 2. Tahan selama showSeconds
         yield return new WaitForSeconds(showSeconds);
 
-        // 3. Slide + Fade Out
+        // 3. Fade Out
         elapsed = 0f;
         while (elapsed < animDuration)
         {
+            if (item == null) yield break;
+
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / animDuration);
-            float ease = 1f - Mathf.Pow(t, 2f);
-
-            canvasGroup.alpha = ease;
-            bannerRect.anchoredPosition = Vector2.LerpUnclamped(startPos, endPos, ease);
+            cg.alpha = 1f - (t * t);
             yield return null;
         }
 
-        canvasGroup.alpha = 0f;
-        bannerRect.anchoredPosition = endPos;
-        bannerRoot.SetActive(false);
+        if (item != null)
+        {
+            activeBanners.Remove(item);
+            Destroy(item);
+        }
     }
 
-    // Opsional: panggil saat ganti hari / reset game agar sisa notif hari kemarin tidak muncul di hari baru
+    // Panggil saat ganti hari / reset game agar sisa notif hari kemarin langsung bersih
     public void ClearQueue()
     {
-        notificationQueue.Clear();
-        if (queueCoroutine != null)
+        StopAllCoroutines();
+        for (int i = activeBanners.Count - 1; i >= 0; i--)
         {
-            StopCoroutine(queueCoroutine);
-            queueCoroutine = null;
+            if (activeBanners[i] != null)
+                Destroy(activeBanners[i]);
         }
-
-        if (bannerRoot != null)
-        {
-            bannerRect.anchoredPosition = targetAnchoredPos;
-            bannerRoot.SetActive(false);
-        }
+        activeBanners.Clear();
     }
 }

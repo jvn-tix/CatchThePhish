@@ -10,6 +10,9 @@ public class StoryPopupPanelUI : MonoBehaviour
     public TMP_Text subjectText;
     public TMP_Text bodyText;
     public Button closeButton;
+
+    private bool isInitialized = false;
+
     private void Awake()
     {
         if (panelRoot == null) panelRoot = gameObject;
@@ -20,12 +23,27 @@ public class StoryPopupPanelUI : MonoBehaviour
             closeButton.onClick.AddListener(ClosePanel);
         }
 
-        panelRoot.SetActive(false);
+        // Hanya sembunyikan saat awal game jika ShowStoryMessage belum sempat dipanggil
+        if (!isInitialized)
+        {
+            panelRoot.SetActive(false);
+        }
     }
 
     public void ShowStoryMessage(MessageData data)
     {
-        if (data == null) return;
+        if (data == null)
+        {
+            Debug.LogWarning("[StoryPopup] MessageData yang dikirim NULL!");
+            return;
+        }
+
+        isInitialized = true;
+        if (panelRoot == null) panelRoot = gameObject;
+
+        // Pastikan GameObject tempat script ini berada juga aktif
+        if (!gameObject.activeSelf)
+            gameObject.SetActive(true);
 
         if (senderText != null)
         {
@@ -41,7 +59,8 @@ public class StoryPopupPanelUI : MonoBehaviour
             bodyText.text = data.bodyText;
 
         panelRoot.SetActive(true);
-        panelRoot.transform.SetAsLastSibling(); // Pastikan tampil paling depan di Canvas
+        panelRoot.transform.SetAsLastSibling();
+        Debug.Log($"[StoryPopup] Menampilkan story: {data.subject}");
     }
 
     public void ClosePanel()

@@ -42,26 +42,22 @@ public class ResizableWindow : MonoBehaviour,
         if (targetWindow == null) return;
 
         DetectEdges(eventData.position, eventData.pressEventCamera);
+        isResizing = (resizeX != 0 || resizeY != 0);
+
+        if (isResizing && parentRect != null)
+        {
+            startSize = targetWindow.sizeDelta;
+            startAnchoredPos = targetWindow.anchoredPosition;
+
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                parentRect, eventData.position, eventData.pressEventCamera, out startMouseLocal
+            );
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (targetWindow == null || parentRect == null) return;
-
-        DetectEdges(eventData.position, eventData.pressEventCamera);
-        isResizing = (resizeX != 0 || resizeY != 0);
-
-        if (!isResizing) return;
-
-        startSize = targetWindow.sizeDelta;
-        startAnchoredPos = targetWindow.anchoredPosition;
-
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            parentRect, eventData.position, eventData.pressEventCamera, out startMouseLocal
-        );
-
-        Debug.Log($"[Resize] x={resizeX}, y={resizeY}, isResizing={isResizing}");
-
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -81,8 +77,6 @@ public class ResizableWindow : MonoBehaviour,
             else if (resizeX == -1) // Tepi Kiri
                 newWidth = Mathf.Clamp(startSize.x - delta.x, minSize.x, maxSize.x);
 
-            if (resizeY == 1)       // Tepi Atas
-                newHeight = Mathf.Clamp(startSize.y + delta.y, minSize.y, maxSize.y);
             else if (resizeY == -1) // Tepi Bawah
                 newHeight = Mathf.Clamp(startSize.y - delta.y, minSize.y, maxSize.y);
 
@@ -142,8 +136,6 @@ public class ResizableWindow : MonoBehaviour,
 
         if (localPoint.y <= rect.yMin + borderThickness)
             resizeY = -1; // Bawah
-        else if (localPoint.y >= rect.yMax - borderThickness)
-            resizeY = 1;  // Atas
     }
 
     private void UpdateCursor(int x, int y)
@@ -152,11 +144,11 @@ public class ResizableWindow : MonoBehaviour,
         {
             Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         }
-        else if ((x == 1 && y == 1) || (x == -1 && y == -1))
+        else if (x == -1 && y == -1)
         {
             if (diagonalNESW != null) Cursor.SetCursor(diagonalNESW, cursorHotspot, CursorMode.Auto);
         }
-        else if ((x == -1 && y == 1) || (x == 1 && y == -1))
+        else if (x == 1 && y == -1)
         {
             if (diagonalNWSE != null) Cursor.SetCursor(diagonalNWSE, cursorHotspot, CursorMode.Auto);
         }
