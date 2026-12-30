@@ -16,7 +16,7 @@ MonoBehaviour:
   category: 0
   roleOrDescription: Best Central Bank (BCB) adalah bank nasional yang melayani nasabah
     ritel dan menjadi bank tempat gaji karyawan NEXORA dibayarkan.
-  officialEmailOrHandle: no-reply@bcb.example, support@bcb.example, no-reply@bcb.example
+  officialEmailOrHandle: no-reply@bcb.example
   officialDomain: 'bestcentralbank.example '
   officialLogo: {fileID: 21300000, guid: 91655d0a16bea154ea9b53e467687ecf, type: 3}
   employeeList: '-'
